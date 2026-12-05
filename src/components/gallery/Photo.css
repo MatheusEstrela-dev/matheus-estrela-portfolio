@@ -1,0 +1,6 @@
+/* uma foto clicável: usada na galeria e na faixa de fotos de cada experiência */
+.photo { margin: 0; border-radius: var(--r); overflow: hidden; position: relative; background: var(--card); cursor: zoom-in; border: 0; padding: 0; display: block; width: 100%; height: 100%; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform 500ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .photo:hover img { transform: scale(1.03); } }
+.photo--ph { display: grid; place-items: center; color: var(--dim); font: 13px/1.4 var(--mono); text-align: center;
+  background: repeating-linear-gradient(135deg, #0d0b07 0 14px, #0a0906 14px 28px); border: 1px dashed var(--line-2); cursor: default; }

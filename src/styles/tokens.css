@@ -1,0 +1,29 @@
+/* ------------------------------------------------------------------ tokens */
+:root {
+  --bg: #050505;
+  --bg-2: #0b0a07;
+  --card: #100e09;
+  --ink: #f5f1e6;
+  --muted: #a39d8f;
+  --dim: #6e685c;
+  --line: rgba(255, 236, 170, .08);
+  --line-2: rgba(255, 236, 170, .16);
+  --accent: #ffd700;          /* dourado: troque aqui para mudar a cor de destaque do site inteiro */
+  --accent-deep: #b8860b;     /* o dourado escuro dos degradês */
+  --accent-ink: #0a0800;
+  /* dourado escovado: âmbar escuro nas bordas, amarelo vivo no centro */
+  --gold-grad: linear-gradient(90deg, #9e650a 0%, #b57d0c 18%, #dcaa10 36%, #f9d215 50%, #e9bb12 64%, #bd850c 84%, #9a610a 100%);
+  --gold-grad-v: linear-gradient(180deg, #f9d215 0%, #dcaa10 45%, #9e650a 100%);
+  --gold-text: linear-gradient(90deg, #c08a0d 0%, #f9d215 45%, #ffe680 55%, #d9a510 80%, #a86f0a 100%);
+  --ok: #4ade80;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --font: "Reddit Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --wrap: min(100% - 48px, 1120px);
+  --r: 14px;
+}
+@media (min-width: 900px) { :root { --wrap: min(100% - 160px, 1120px); } }

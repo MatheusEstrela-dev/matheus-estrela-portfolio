@@ -1,0 +1,56 @@
+/* ------------------------------------------------------------------ hero */
+.hero { position: relative; overflow: clip; border-bottom: 1px solid var(--line);
+  background: radial-gradient(60% 50% at 78% 0%, rgba(255, 215, 0, .07), transparent 70%); }
+/* a única linha dourada do título: um degradê de metal, não um amarelo chapado */
+.hero h1 .gold { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; min-height: min(86svh, 760px); padding: 72px 0; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.04em; }
+.hero h1 .line { display: block; overflow: clip; padding-bottom: .06em; }
+.hero h1 .line > span { display: block; }
+.hero__lead { margin: 24px 0 0; font-size: 19px; color: var(--muted); max-width: 42ch; }
+.hero__lead strong { color: var(--ink); font-weight: 500; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+/* a barra de tecnologias: uma pílula por tecnologia, com o ícone e o nome em mono */
+.hero__stack { display: flex; flex-wrap: wrap; gap: 6px; margin: 36px 0 0; padding: 0; list-style: none; }
+.tech { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px 0 9px; border: 1px solid var(--line-2); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 236, 170, .04), rgba(255, 236, 170, .01)); font: 500 12.5px/1 var(--mono); color: #cfc8b8; letter-spacing: .01em; }
+.tech img { width: 16px; height: 16px; flex: none; object-fit: contain; filter: grayscale(.2); }
+/* entram uma a uma, logo depois dos botões */
+.js:not(.loaded) .hero .tech { opacity: 0; }
+.loaded .hero .tech { animation: tech-in 600ms var(--ease-out) backwards; animation-delay: calc(560ms + var(--i, 0) * 45ms); }
+@keyframes tech-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tech-fade { from { opacity: 0; } }
+
+.portrait { position: relative; justify-self: center; width: min(420px, 100%); aspect-ratio: 1; }
+.portrait__light { position: absolute; inset: -18%; z-index: 0; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, color-mix(in oklab, var(--accent) 40%, transparent), transparent 70%),
+    conic-gradient(from 200deg, transparent 0 20%, rgba(255,215,0,.32) 30%, transparent 42%, rgba(184,134,11,.4) 60%, transparent 75%);
+  filter: blur(44px); opacity: .45; }
+.portrait__ring { position: absolute; inset: -2px; z-index: 3; border-radius: 50%; padding: 2px; pointer-events: none; background: var(--gold-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .8; }
+.portrait img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9); }
+.portrait__chip { position: absolute; z-index: 3; left: -6%; bottom: 10%; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line-2); font-size: 14px; }
+.portrait__chip { text-decoration: none; color: var(--ink); transition: border-color 150ms ease, transform 200ms var(--ease-out); }
+.portrait__chip .chip-ic { width: 18px; height: 18px; color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .portrait__chip:hover { border-color: #b57d0c; transform: translateY(-2px); } }
+
+@media (max-width: 860px) {
+  .hero__grid { grid-template-columns: 1fr; min-height: 0; padding: 56px 0 72px; }
+  .portrait { width: min(260px, 70%); order: -1; justify-self: start; }
+  /* no celular o selo fica embaixo da foto, centralizado e numa linha só: não cobre o rosto */
+  .portrait__chip { left: 50%; right: auto; bottom: -20px; translate: -50% 0; white-space: nowrap; gap: 8px; padding: 8px 12px; font-size: 13px; }
+  .portrait__chip .chip-ic { width: 16px; height: 16px; }
+}
+
+/* entrada do hero: uma vez, ao carregar (a classe .loaded vai no <html>) */
+.js .hero [data-in] { opacity: 0; transform: translateY(14px); }
+.js .hero h1 .line > span { opacity: 1; transform: translateY(105%); }
+.js .hero .portrait { opacity: 0; transform: scale(.96); }
+.loaded .hero [data-in], .loaded .hero .portrait { opacity: 1; transform: none; transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.loaded .hero h1 .line > span { transform: none; transition: transform 900ms var(--ease-out); transition-delay: var(--d, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero [data-in], .js .hero .portrait, .js .hero h1 .line > span { transform: none !important; }
+  .loaded .hero .tech { animation-name: tech-fade; }
+}

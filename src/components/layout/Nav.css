@@ -1,0 +1,16 @@
+/* ------------------------------------------------------------------- nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav__bar { display: flex; align-items: center; gap: 24px; height: 64px; }
+/* o logo empurra o resto para a direita: com ou sem os links, o botão fica no canto */
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 17px; margin-right: auto; }
+.logo__star { width: 26px; height: 26px; flex: none; filter: drop-shadow(0 0 10px rgba(255, 215, 0, .25)); transition: transform 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .logo:hover .logo__star { transform: rotate(72deg) scale(1.06); } }
+.logo span b { color: var(--accent); font-weight: 500; }
+.nav__links { display: flex; gap: 28px; }
+.nav__links a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color 150ms ease; }
+.nav__links a:hover { color: var(--ink); }
+/* a seção em que o visitante está fica dourada */
+.nav__links a[aria-current] { color: var(--accent); }
+/* os links + o botão precisam de ~820px: abaixo disso some a lista e fica só o botão */
+.nav__bar .btn { flex: none; }
+@media (max-width: 1000px) { .nav__links { display: none; } }

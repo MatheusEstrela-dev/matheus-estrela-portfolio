@@ -1,0 +1,6 @@
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filter { font: 500 14px/1 var(--font); height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out); }
+.filter:active { transform: scale(0.97); }
+.filter__n { margin-left: 8px; font: 12px/1 var(--mono); opacity: .6; }
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+.filter[aria-pressed="true"] { background: var(--gold-grad); color: var(--accent-ink); border-color: #b57d0c; }

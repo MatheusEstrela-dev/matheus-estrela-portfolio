@@ -1,0 +1,4 @@
+.eyebrow { font: 500 13px/1 var(--mono); color: var(--accent); letter-spacing: .02em; margin: 0 0 16px; }
+.section { padding: clamp(96px, 14vw, 160px) 0 0; }
+.section-head { max-width: 640px; margin-bottom: 48px; }
+.section-head p { margin: 16px 0 0; color: var(--muted); font-size: 18px; }

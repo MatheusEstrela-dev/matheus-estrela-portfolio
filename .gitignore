@@ -1,0 +1,13 @@
+node_modules
+dist
+*.tsbuildinfo
+.deploy
+dist-ssr
+
+# cache e capturas das ferramentas de design (ficam só no disco)
+.taste-skill/
+shots/
+.claude/
+# kit de design de origem: o site usa só os ícones, que já estão em public/icons
+assets/
+versao-kit.html

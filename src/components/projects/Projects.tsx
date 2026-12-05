@@ -1,0 +1,23 @@
+import { PROJETOS } from '../../data/projetos';
+import { Section } from '../ui/Section';
+import { ProjectCard } from './ProjectCard';
+import './Projects.css';
+
+const SPAN = { wide: 6, half: 3, third: 2 } as const;
+
+export function Projects() {
+  // cada card entra 80ms depois do vizinho da esquerda na mesma linha do grid de 6 colunas
+  let col = 0;
+  return (
+    <Section id="projetos" eyebrow="/projetos" title="Projetos que estão no ar e no GitHub" titleId="projetos-h">
+      <div className="projects">
+        {PROJETOS.map(p => {
+          const span = SPAN[p.tamanho];
+          const delay = (col / span) * 80;
+          col = (col + span) % 6;
+          return <ProjectCard key={p.nome} projeto={p} delay={delay} />;
+        })}
+      </div>
+    </Section>
+  );
+}

@@ -1,0 +1,7 @@
+/* --------------------------------------------------------------- contato */
+.contact { padding: clamp(120px, 16vw, 200px) 0 48px; }
+.contact h2 { font-size: clamp(40px, 7vw, 96px); letter-spacing: -0.045em; line-height: 1; max-width: 14ch; }
+.contact__row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 120px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--ink); }

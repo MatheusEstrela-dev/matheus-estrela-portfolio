@@ -1,0 +1,11 @@
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font: 500 15px/1 var(--font); text-decoration: none; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--gold-grad); background-size: 160% 100%; background-position: 50% 0; border-color: #b57d0c; color: var(--accent-ink);
+  transition: transform 160ms var(--ease-out), background-position 400ms var(--ease-out), border-color 150ms ease; }
+.btn svg { width: 15px; height: 15px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: rgba(255,255,255,.3); }
+  .btn--primary:hover { background-position: 20% 0; border-color: #dcaa10; }
+  .btn:hover svg { transform: translateX(3px); }
+}

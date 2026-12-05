@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Publica o site no Azure Storage (site estático), conta matheusestrela em Chile Central (a região permitida mais perto do Brasil).
+# Uso: npm run deploy   (precisa do Azure CLI logado: az login)
+#
+# O Storage não comprime nada sozinho, então os arquivos de texto (HTML, JS, CSS, SVG)
+# sobem já em gzip, com Content-Encoding: gzip. O JS cai de ~260 KB para ~82 KB.
+set -euo pipefail
+
+ACCOUNT="${AZURE_STORAGE_ACCOUNT:-matheusestrela}"
+cd "$(dirname "$0")/.."
+
+npm run build
+
+# cópia do build com os textos comprimidos (mesmo nome de arquivo)
+STAGE=.deploy
+rm -rf "$STAGE" && cp -r dist "$STAGE"
+find "$STAGE" -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name '*.json' \) -print0 |
+while IFS= read -r -d '' f; do gzip -9 -n -c "$f" > "$f.gz" && mv "$f.gz" "$f"; done
+
+up() { # padrão de arquivos, Cache-Control, [Content-Type], [Content-Encoding]
+  # com Content-Encoding o CLI não adivinha mais o tipo: por isso ele vai explícito
+  az storage blob upload-batch --account-name "$ACCOUNT" --auth-mode key --only-show-errors \
+    -d '$web' -s "$STAGE" --overwrite --pattern "$1" --content-cache-control "$2" \
+    ${3:+--content-type "$3"} ${4:+--content-encoding "$4"} >/dev/null
+}
+
+echo "Enviando para $ACCOUNT..."
+# JS e CSS têm hash no nome: cache eterno. Vão primeiro, para o HTML novo nunca apontar para um arquivo que ainda não subiu.
+IMMUTABLE='public, max-age=31536000, immutable'
+MONTH='public, max-age=2592000'
+up 'static/*.js' "$IMMUTABLE" 'text/javascript; charset=utf-8' gzip
+up 'static/*.css' "$IMMUTABLE" 'text/css; charset=utf-8' gzip
+up 'icons/*.svg' "$MONTH" 'image/svg+xml' gzip
+up 'favicon.svg' "$MONTH" 'image/svg+xml' gzip
+# fotos (webp/jpg) e PDF já são comprimidos: sobem como estão, com o tipo adivinhado pela extensão
+for p in 'fotos/*' 'certificados/*' 'share.jpg'; do
+  up "$p" "$MONTH"
+done
+# o HTML sempre revalida, então a versão nova aparece na hora
+up '*.html' 'no-cache' 'text/html; charset=utf-8' gzip
+
+# apaga JS/CSS de builds antigos que não existem mais em dist/static
+az storage blob list --account-name "$ACCOUNT" --auth-mode key --only-show-errors -c '$web' --prefix static/ --query '[].name' -o tsv |
+while read -r blob; do
+  if [ -n "$blob" ] && [ ! -f "dist/$blob" ]; then
+    az storage blob delete --account-name "$ACCOUNT" --auth-mode key --only-show-errors -c '$web' -n "$blob" >/dev/null
+    echo "removido: $blob"
+  fi
+done
+
+rm -rf "$STAGE"
+echo "Pronto: $(az storage account show -n "$ACCOUNT" --query primaryEndpoints.web -o tsv)"

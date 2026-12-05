@@ -1,0 +1,38 @@
+/* ------------------------- experiência: empresa e datas | a linha | fotos, cargo e conquistas */
+.road { --col: 280px; --gap: 72px; position: relative; margin-top: 24px; }
+.road__line { position: absolute; left: calc(var(--col) + var(--gap) / 2 - 1px); top: 10px; bottom: 10px; width: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.road__line i { position: absolute; inset: 0; background: var(--gold-grad-v); transform-origin: 50% 0; transform: scaleY(0); }
+.step { position: relative; display: grid; grid-template-columns: var(--col) minmax(0, 1fr); column-gap: var(--gap); padding-bottom: 112px; }
+.step:last-child { padding-bottom: 0; }
+.step::before { content: ""; position: absolute; left: calc(var(--col) + var(--gap) / 2 - 8px); top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2); transition: border-color 300ms ease, background-color 300ms ease, transform 300ms var(--ease-out); }
+.step.is-lit::before { border-color: #dcaa10; background: var(--gold-grad); transform: scale(1.1); }
+.job__co { text-align: right; }
+.job__name { display: inline-block; font: 500 21px/1.3 var(--mono); letter-spacing: -0.01em; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.job__when { margin: 10px 0 0; font: 13px/1.4 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.job__photos { display: flex; gap: 12px; height: 220px; margin-bottom: 32px; }
+/* as fotos podem encolher quando a coluna é estreita, em vez de vazar para fora da tela */
+.job__photos > .photo { flex: 0 1 auto; min-width: 0; width: 128px; height: 100%; }
+.job__photos > .photo:first-child { width: min(400px, 46%); }
+.job__role { font: 500 20px/1.3 var(--mono); letter-spacing: -0.01em; }
+.job__dates { margin: 8px 0 0; font: 13px/1 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.job__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+.job__list li { position: relative; padding-left: 24px; font: 14.5px/1.85 var(--mono); color: #d3ccbc; max-width: 74ch; }
+.job__list li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--accent); }
+.job__list li.todo { color: var(--muted); font-style: italic; }
+.job__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip { font: 12px/1 var(--mono); padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+@media (max-width: 860px) {
+  .road { --col: 0px; --gap: 0px; }
+  .road__line { left: 7px; }
+  .step { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 0 0 80px 40px; }
+  .step::before { left: 0; }
+  .job__co { text-align: left; }
+  .job__photos { height: 150px; gap: 8px; }
+  .job__photos > .photo { width: calc((100% - 16px) * .22); }
+  .job__photos > .photo:first-child { width: calc((100% - 16px) * .56); }
+  .job__list li { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road__line i { transform: none !important; }
+}

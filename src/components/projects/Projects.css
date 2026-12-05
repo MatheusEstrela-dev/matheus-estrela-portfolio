@@ -1,0 +1,42 @@
+/* -------------------------------------------------------------- projects */
+.projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.proj { grid-column: span 3; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); overflow: hidden;
+  transition: transform 250ms var(--ease-out), border-color 150ms ease; }
+.proj--wide { grid-column: span 6; }
+.proj--third { grid-column: span 2; }
+@media (hover: hover) and (pointer: fine) { .proj:hover { transform: translateY(-2px); border-color: var(--line-2); } .proj:hover .proj__shot > * { transform: scale(1.02); } }
+.proj__shot { position: relative; aspect-ratio: 16 / 8; overflow: hidden; border-bottom: 1px solid var(--line); background: radial-gradient(120% 120% at 0% 0%, #211a06, #080705 60%); }
+.proj--third .proj__shot { aspect-ratio: 4 / 3; }
+.proj--wide .proj__shot { aspect-ratio: auto; height: 240px; }
+.proj__shot > * { transition: transform 400ms var(--ease-out); }
+.proj__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.proj__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.proj__name { font: 500 18px/1.2 var(--mono); }
+.proj__tag { font: 12px/1 var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 5px 8px; border-radius: 999px; white-space: nowrap; }
+.proj p { margin: 0; color: var(--muted); font-size: 15px; }
+.proj__links { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+.proj__links a { font-size: 13px; text-decoration: none; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); transition: background-color 150ms ease; }
+.proj__links a:hover { background: rgba(255,255,255,.05); }
+@media (max-width: 860px) { .proj, .proj--third { grid-column: span 6; } .proj__shot { aspect-ratio: 16 / 10; } }
+
+/* as telas desenhadas dentro dos cards (até entrarem prints de verdade) */
+.proj__shot { display: grid; place-items: center; padding: 22px; }
+
+/* status e links */
+.proj__status { display: inline-flex; align-items: center; gap: 8px; font: 12px/1 var(--mono); color: var(--ok); }
+.proj__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(74, 222, 128, .5); animation: ping 2.4s var(--ease-out) infinite; }
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); } }
+.proj__links a { display: inline-flex; align-items: center; gap: 7px; }
+.proj__links svg { width: 14px; height: 14px; }
+
+/* uma luz dourada que segue o ponteiro sobre o card: a borda e um brilho suave */
+.proj { position: relative; isolation: isolate; }
+.proj::before, .proj::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 300ms ease; }
+.proj::before { z-index: 3; padding: 1px; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 215, 0, .7), transparent 45%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.proj::after { z-index: 2; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 215, 0, .06), transparent 42%); }
+@media (hover: hover) and (pointer: fine) { .proj:hover::before, .proj:hover::after { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .proj__status i { animation: none; }
+}

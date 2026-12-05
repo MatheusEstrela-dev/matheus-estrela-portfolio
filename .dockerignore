@@ -1,0 +1,16 @@
+# o build só precisa de package*.json, index.html, configs, public/ e src/
+node_modules
+dist
+.git
+.claude
+.taste-skill
+assets
+legacy
+shots
+tiles
+rascunhos
+versao-kit.html
+Dockerfile
+.dockerignore
+*.md
+.deploy

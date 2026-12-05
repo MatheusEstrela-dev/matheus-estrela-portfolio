@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matheus Estrela: arquiteto de software e dev full stack</title>
+<meta name="description" content="Portfólio de Matheus Estrela, dev full stack e arquiteto de software do novo sistema da Defesa Civil de Minas Gerais, em Laravel, Vue e Swoole.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Matheus Estrela: arquiteto de software e dev full stack">
+<meta property="og:description" content="Arquiteto do novo SDC, o sistema da Defesa Civil de Minas Gerais, em Laravel, Vue e Swoole.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reddit+Sans:wght@400..600&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/perfil-840.webp" imagesrcset="fotos/perfil-420.webp 420w, fotos/perfil-840.webp 840w, fotos/perfil.webp 1000w" imagesizes="(max-width: 860px) min(260px, 70vw), 420px" fetchpriority="high">
+<!-- liga as animações de entrada só quando há JavaScript; sem ele o conteúdo aparece direto -->
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div id="root"></div>
+<!-- a entrada do hero começa assim que a página aparece, sem esperar o JavaScript do React baixar
+     (só quando o HTML veio pré-renderizado; no `npm run dev` quem faz isso é o componente Hero) -->
+<script>if (document.getElementById('root').firstChild) requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('loaded'); }); });</script>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

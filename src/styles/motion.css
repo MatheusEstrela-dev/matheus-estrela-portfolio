@@ -1,0 +1,17 @@
+/* ------------------------------------------------------- scroll reveals */
+/* .reveal: sobe uma vez quando entra na tela. [data-stagger]: os filhos sobem um depois do outro.
+   O componente <Reveal> e o hook useInView colocam a classe .is-in. */
+.js .reveal, .js [data-stagger] > * { opacity: 0; transform: translateY(18px); }
+.js .reveal.is-in, .js [data-stagger].is-in > * {
+  opacity: 1; transform: none;
+  transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+/* .wipe: as imagens se revelam de cima para baixo, como uma foto revelando */
+.js .wipe { clip-path: inset(0 0 100% 0); }
+.js .wipe.is-in { clip-path: inset(0 0 0 0); transition: clip-path 1000ms var(--ease-in-out); transition-delay: var(--d, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal, .js [data-stagger] > * { transform: none !important; }
+  .js .wipe { clip-path: none !important; }
+}

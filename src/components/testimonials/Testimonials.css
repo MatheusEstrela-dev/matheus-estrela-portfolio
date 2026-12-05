@@ -1,0 +1,17 @@
+/* --------------------------------------------------------- depoimentos */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.quote { display: flex; flex-direction: column; gap: 22px; margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); transition: border-color 150ms ease, transform 250ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .quote:hover { border-color: var(--line-2); transform: translateY(-2px); } }
+.quote--feature { grid-column: 1 / -1; padding: clamp(28px, 4vw, 48px); border-color: transparent;
+  background: radial-gradient(80% 120% at 100% 0%, rgba(255, 215, 0, .06), transparent 60%) padding-box, linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--gold-grad) border-box; }
+.quote__mark { display: block; height: 28px; font: 500 64px/1 var(--font); background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.quote blockquote { margin: 0; font-size: 16.5px; line-height: 1.75; color: #ddd6c6; }
+.quote blockquote p { margin: 0 0 12px; }
+.quote blockquote p:last-child { margin: 0; }
+.quote--feature blockquote { font-size: clamp(18px, 1.9vw, 23px); line-height: 1.6; color: var(--ink); letter-spacing: -0.01em; }
+.quote__who { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
+.quote__av { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 500 14px/1 var(--mono); color: var(--accent-ink); background: var(--gold-grad); }
+.quote__name { display: block; font-weight: 500; }
+.quote__role { display: block; font-size: 13px; color: var(--muted); }
+.quote__ctx { display: block; margin-top: 2px; font: 12px/1.4 var(--mono); color: var(--dim); }
+@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }

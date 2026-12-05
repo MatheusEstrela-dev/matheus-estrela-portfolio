@@ -1,0 +1,13 @@
+/* ---------------------------------------------------------------- skills */
+.skills { border-top: 1px solid var(--line); }
+.skill { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 22px 8px; border-bottom: 1px solid var(--line); text-decoration: none; position: relative; }
+.skill__cmd { font: 500 17px/1.3 var(--mono); }
+.skill__cmd span { color: var(--accent); }
+.skill__desc { color: var(--muted); }
+.skill__arrow { color: var(--dim); transition: transform 200ms var(--ease-out), color 150ms ease; }
+.skill::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.03); opacity: 0; transition: opacity 150ms ease; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .skill:hover::before { opacity: 1; }
+  .skill:hover .skill__arrow { transform: translateX(4px); color: var(--ink); }
+}
+@media (max-width: 700px) { .skill { grid-template-columns: 1fr auto; gap: 6px 16px; } .skill__desc { grid-column: 1; grid-row: 2; font-size: 15px; } .skill__arrow { grid-row: 1 / 3; grid-column: 2; } }
