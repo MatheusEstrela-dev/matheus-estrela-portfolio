@@ -20,6 +20,9 @@ const schedule = () => {
   requestAnimationFrame(run);
 };
 
+/** Pede um quadro extra sem precisar de rolagem (ex.: depois de trocar o idioma, a frase muda). */
+export const requestScrollFrame = schedule;
+
 export function useScrollFrame(onFrame: Frame) {
   const latest = useRef(onFrame);
   useEffect(() => { latest.current = onFrame; });

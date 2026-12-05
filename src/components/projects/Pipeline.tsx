@@ -3,6 +3,9 @@ import type { PipelineStep } from '../../data/projetos';
 import { useInView } from '../../hooks/useInView';
 import { cx, vars } from '../../lib/css';
 import { prefersReducedMotion } from '../../lib/media';
+import { keyOf } from '../../i18n/lang';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import './Pipeline.css';
 
 const RUN = 1400;  // tempo de cada etapa rodando
@@ -15,6 +18,7 @@ const HOLD = 2200; // pausa com tudo verde antes de recomeçar
 export function Pipeline({ steps }: { steps: PipelineStep[] }) {
   const [ref, visible] = useInView<HTMLDivElement>({ threshold: 0.4, rootMargin: '0px', once: false });
   const [current, setCurrent] = useState(steps.length);
+  const { t } = useLang();
 
   useEffect(() => {
     if (!visible || prefersReducedMotion()) return;
@@ -35,10 +39,10 @@ export function Pipeline({ steps }: { steps: PipelineStep[] }) {
         const done = i < current;
         const running = i === current;
         return (
-          <div className={cx('pipe__step', done && 'is-done', running && 'is-run')} key={s.nome}>
-            <strong>{s.nome}</strong>{s.cmd}
+          <div className={cx('pipe__step', done && 'is-done', running && 'is-run')} key={keyOf(s.nome)}>
+            <strong>{t(s.nome)}</strong>{s.cmd}
             <div className="pipe__bar"><i /></div>
-            <em>{done ? s.tempo : running ? 'rodando' : 'na fila'}</em>
+            <em>{done ? s.tempo : running ? t(UI.running) : t(UI.queued)}</em>
           </div>
         );
       })}

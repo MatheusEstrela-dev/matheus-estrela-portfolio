@@ -1,78 +1,126 @@
+import type { Text, Txt } from '../i18n/lang';
+
 /*
- * EXPERIÊNCIAS: da mais recente para a mais antiga.
+ * EXPERIÊNCIAS: da mais recente para a mais antiga, em português e inglês.
  * - "fotos": [] mostra espaços reservados; apague a chave "fotos" para um trabalho sem faixa de fotos.
  * - Um item { texto, todo: true } é um lembrete seu (aparece em itálico).
  */
-export type FotoTrabalho = { src: string; alt: string; pos?: string };
+export type FotoTrabalho = { src: string; alt: Txt; pos?: string };
 export type Experiencia = {
   empresa: string;
-  periodo: string;
-  cargo: string;
+  periodo: Txt;
+  cargo: Txt;
   fotos?: FotoTrabalho[];
-  itens: Array<string | { texto: string; todo: true }>;
-  tags?: string[];
+  itens: Array<Txt | { texto: Txt; todo: true }>;
+  tags?: Text[];
 };
 
 export const EXPERIENCIAS: Experiencia[] = [
   {
-    empresa: 'CEDEC-MG', periodo: 'ago. 2025 – hoje', cargo: 'Dev Full Stack · Arquiteto do novo SDC',
+    empresa: 'CEDEC-MG',
+    periodo: { pt: 'ago. 2025 – hoje', en: 'Aug 2025 – present' },
+    cargo: { pt: 'Dev Full Stack · Arquiteto do novo SDC', en: 'Full Stack Developer · Architect of the new SDC' },
     fotos: [
-      { src: 'fotos/cindec-premiacao.webp', alt: 'Equipe premiada no Centro de Inteligência em Defesa Civil, cada um com o troféu CINDEC', pos: '50% 46%' },
-      { src: 'fotos/cedec-palestra.webp', alt: 'Matheus apresentando a palestra O Ecossistema em Camadas', pos: '88% 50%' },
-      { src: 'fotos/cedec-notebook.webp', alt: 'Matheus programando no notebook com o colete da Defesa Civil', pos: '62% 60%' },
+      { src: '/fotos/cindec-premiacao.webp', pos: '50% 46%', alt: {
+        pt: 'Equipe premiada no Centro de Inteligência em Defesa Civil, cada um com o troféu CINDEC',
+        en: 'Award-winning team at the Civil Defense Intelligence Center, each holding the CINDEC trophy' } },
+      { src: '/fotos/cedec-palestra.webp', pos: '88% 50%', alt: {
+        pt: 'Matheus apresentando a palestra O Ecossistema em Camadas',
+        en: 'Matheus giving the talk The Layered Ecosystem' } },
+      { src: '/fotos/cedec-notebook.webp', pos: '62% 60%', alt: {
+        pt: 'Matheus programando no notebook com o colete da Defesa Civil',
+        en: 'Matheus coding on a laptop wearing the Civil Defense vest' } },
     ],
     itens: [
-      'Recebi o troféu CINDEC em reconhecimento à contribuição para o fortalecimento da gestão de riscos e da proteção da sociedade mineira.',
-      'Arquitetei e desenvolvo o novo SDC, o sistema da Defesa Civil de Minas Gerais, em Laravel 12, Vue 3 e Inertia, rodando em Octane com Swoole.',
-      'Testei o sistema com Locust até 5.000 usuários simultâneos e transformei os resultados em 13 melhorias priorizadas.',
-      'Refatorei código legado com princípios SOLID e um MVC mais limpo.',
-      'Automatizei processos manuais e escrevi a documentação técnica de manutenção e onboarding.',
-      'Montei o CI/CD com Jenkins e Docker até o Azure App Service.',
+      { pt: 'Recebi o troféu CINDEC em reconhecimento à contribuição para o fortalecimento da gestão de riscos e da proteção da sociedade mineira.',
+        en: 'Received the CINDEC trophy in recognition of my contribution to stronger risk management and the protection of the people of Minas Gerais.' },
+      { pt: 'Arquitetei e desenvolvo o novo SDC, o sistema da Defesa Civil de Minas Gerais, em Laravel 12, Vue 3 e Inertia, rodando em Octane com Swoole.',
+        en: 'Architected, and keep developing, the new SDC, the Minas Gerais Civil Defense system, built with Laravel 12, Vue 3 and Inertia on Octane with Swoole.' },
+      { pt: 'Testei o sistema com Locust até 5.000 usuários simultâneos e transformei os resultados em 13 melhorias priorizadas.',
+        en: 'Load-tested the system with Locust up to 5,000 concurrent users and turned the results into 13 prioritized improvements.' },
+      { pt: 'Refatorei código legado com princípios SOLID e um MVC mais limpo.',
+        en: 'Refactored legacy code with SOLID principles and a cleaner MVC.' },
+      { pt: 'Automatizei processos manuais e escrevi a documentação técnica de manutenção e onboarding.',
+        en: 'Automated manual processes and wrote the technical documentation for maintenance and onboarding.' },
+      { pt: 'Montei o CI/CD com Jenkins e Docker até o Azure App Service.',
+        en: 'Built the CI/CD pipeline with Jenkins and Docker, all the way to Azure App Service.' },
     ],
     tags: ['Laravel', 'Vue', 'PostgreSQL', 'Redis', 'Azure', 'Jenkins'],
   },
   {
-    empresa: 'Cognito', periodo: 'jan. 2024 – hoje', cargo: 'Fundador', fotos: [],
+    empresa: 'Cognito',
+    periodo: { pt: 'jan. 2024 – hoje', en: 'Jan 2024 – present' },
+    cargo: { pt: 'Fundador', en: 'Founder' },
+    fotos: [],
     itens: [
-      'Criei uma comunidade no Discord que ensina tecnologia para quem está começando.',
-      'Desenvolvi o site cognitocareers.com em PHP e HTML.',
+      { pt: 'Criei uma comunidade no Discord que ensina tecnologia para quem está começando.',
+        en: 'Created a Discord community that teaches technology to beginners.' },
+      { pt: 'Desenvolvi o site cognitocareers.com em PHP e HTML.',
+        en: 'Built the cognitocareers.com website in PHP and HTML.' },
     ],
-    tags: ['PHP', 'HTML', 'Comunidade'],
+    tags: ['PHP', 'HTML', { pt: 'Comunidade', en: 'Community' }],
   },
   {
-    empresa: 'Banco Mercantil', periodo: 'jul. 2023 – abr. 2025', cargo: 'Analista de Sistemas',
+    empresa: 'Banco Mercantil',
+    periodo: { pt: 'jul. 2023 – abr. 2025', en: 'Jul 2023 – Apr 2025' },
+    cargo: { pt: 'Analista de Sistemas', en: 'Systems Analyst' },
     fotos: [
-      { src: 'fotos/mercantil-equipe.webp', alt: 'Matheus com a equipe no escritório do Banco Mercantil', pos: '50% 46%' },
-      { src: 'fotos/mercantil-retrato.webp', alt: 'Matheus em frente a uma fachada de vidro', pos: '50% 30%' },
+      { src: '/fotos/mercantil-equipe.webp', pos: '50% 46%', alt: {
+        pt: 'Matheus com a equipe no escritório do Banco Mercantil',
+        en: 'Matheus with the team at the Banco Mercantil office' } },
+      { src: '/fotos/mercantil-retrato.webp', pos: '50% 30%', alt: {
+        pt: 'Matheus em frente a uma fachada de vidro',
+        en: 'Matheus in front of a glass facade' } },
     ],
     itens: [
-      'Fiz a ponte entre as áreas de negócio e os sistemas ERP e EDR, atendendo analistas, gerentes e coordenadores.',
-      'Conduzi o onboarding e o treinamento inicial de novas equipes nos sistemas internos.',
-      'Administrei identidades e dispositivos com Active Directory e MDM em Windows, macOS e Linux.',
-      'Cuidei da camada de rede de que os sistemas dependem: VPN, DNS, DHCP, proxy e clusters internos e externos.',
+      { pt: 'Fiz a ponte entre as áreas de negócio e os sistemas ERP e EDR, atendendo analistas, gerentes e coordenadores.',
+        en: 'Bridged the business areas and the ERP and EDR systems, supporting analysts, managers and coordinators.' },
+      { pt: 'Conduzi o onboarding e o treinamento inicial de novas equipes nos sistemas internos.',
+        en: 'Led onboarding and initial training of new teams on internal systems.' },
+      { pt: 'Administrei identidades e dispositivos com Active Directory e MDM em Windows, macOS e Linux.',
+        en: 'Managed identities and devices with Active Directory and MDM across Windows, macOS and Linux.' },
+      { pt: 'Cuidei da camada de rede de que os sistemas dependem: VPN, DNS, DHCP, proxy e clusters internos e externos.',
+        en: 'Looked after the network layer the systems depend on: VPN, DNS, DHCP, proxy, and internal and external clusters.' },
     ],
-    tags: ['ERP', 'Negócio', 'Onboarding', 'Active Directory'],
+    tags: ['ERP', { pt: 'Negócio', en: 'Business' }, 'Onboarding', 'Active Directory'],
   },
   {
-    empresa: 'Coca-Cola FEMSA', periodo: 'mar. 2022 – abr. 2023', cargo: 'Técnico de Informática Industrial',
+    empresa: 'Coca-Cola FEMSA',
+    periodo: { pt: 'mar. 2022 – abr. 2023', en: 'Mar 2022 – Apr 2023' },
+    cargo: { pt: 'Técnico de Informática Industrial', en: 'Industrial IT Technician' },
     fotos: [
-      { src: 'fotos/cocacola-placa-clp.webp', alt: 'Projeto da placa de desenvolvimento para CLP no EasyEDA, com o microcontrolador STM32F103', pos: '52% 58%' },
-      { src: 'fotos/cocacola-selfie.webp', alt: 'Matheus com a jaqueta da Coca-Cola FEMSA', pos: '50% 40%' },
+      { src: '/fotos/cocacola-placa-clp.webp', pos: '52% 58%', alt: {
+        pt: 'Projeto da placa de desenvolvimento para CLP no EasyEDA, com o microcontrolador STM32F103',
+        en: 'PLC development board design in EasyEDA, with the STM32F103 microcontroller' } },
+      { src: '/fotos/cocacola-selfie.webp', pos: '50% 40%', alt: {
+        pt: 'Matheus com a jaqueta da Coca-Cola FEMSA',
+        en: 'Matheus wearing the Coca-Cola FEMSA jacket' } },
     ],
     itens: [
-      'Diagnostiquei falhas de software e hardware em CLPs e ilhas eletrônicas da planta de Itabirito.',
-      'Gerei os relatórios preventivos (MASP) em Power BI para a engenharia e a manutenção.',
-      'Melhorei uma placa de desenvolvimento para CLP.',
+      { pt: 'Diagnostiquei falhas de software e hardware em CLPs e ilhas eletrônicas da planta de Itabirito.',
+        en: 'Diagnosed software and hardware failures in PLCs and electronic islands at the Itabirito plant.' },
+      { pt: 'Gerei os relatórios preventivos (MASP) em Power BI para a engenharia e a manutenção.',
+        en: 'Produced the preventive reports (MASP) in Power BI for engineering and maintenance.' },
+      { pt: 'Melhorei uma placa de desenvolvimento para CLP.',
+        en: 'Improved a PLC development board.' },
     ],
-    tags: ['CLP', 'Power BI', 'SAP', 'Scrum'],
+    tags: [{ pt: 'CLP', en: 'PLC' }, 'Power BI', 'SAP', 'Scrum'],
   },
   {
-    empresa: 'AeC', periodo: 'abr. 2018 – jan. 2020', cargo: 'Técnico de Computador',
-    fotos: [{ src: 'fotos/aec-selfie.webp', alt: 'Matheus no escritório da AeC, com o cordão do crachá', pos: '50% 42%' }],
-    itens: [
-      'Apoiei os analistas na implantação de testes e bancos SQL.',
-      'Mantive a infraestrutura de rede e o hardware da operação.',
+    empresa: 'AeC',
+    periodo: { pt: 'abr. 2018 – jan. 2020', en: 'Apr 2018 – Jan 2020' },
+    cargo: { pt: 'Técnico de Computador', en: 'Computer Technician' },
+    fotos: [
+      { src: '/fotos/aec-selfie.webp', pos: '50% 42%', alt: {
+        pt: 'Matheus no escritório da AeC, com o cordão do crachá',
+        en: 'Matheus at the AeC office, wearing his badge lanyard' } },
     ],
-    tags: ['MySQL', 'Redes'],
+    itens: [
+      { pt: 'Apoiei os analistas na implantação de testes e bancos SQL.',
+        en: 'Supported analysts in setting up tests and SQL databases.' },
+      { pt: 'Mantive a infraestrutura de rede e o hardware da operação.',
+        en: "Maintained the operation's network infrastructure and hardware." },
+    ],
+    tags: ['MySQL', { pt: 'Redes', en: 'Networking' }],
   },
 ];

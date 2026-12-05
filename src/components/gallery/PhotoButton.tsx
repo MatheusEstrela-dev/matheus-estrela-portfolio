@@ -8,7 +8,7 @@ type Props = {
   /** ponto de foco do recorte, ex.: "50% 30%" */
   pos?: string;
   onOpen: () => void;
-  /** texto do leitor de tela depois de "Ampliar:" (padrão: o alt) */
+  /** o que o leitor de tela anuncia no botão (ex.: "Ampliar: legenda"); padrão: o alt */
   label?: string;
   className?: string;
   style?: CSSProperties;
@@ -35,7 +35,7 @@ export function PhotoButton({ src, alt, pos, onOpen, label, className, style, hi
       className={cx('photo', className)}
       type="button"
       style={vars({ '--pos': pos ?? '50% 50%' }, style)}
-      aria-label={`Ampliar: ${label ?? alt}`}
+      aria-label={label ?? alt}
       hidden={hidden}
       onClick={onOpen}
     >

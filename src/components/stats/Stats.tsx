@@ -1,28 +1,32 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { STATS } from '../../data/stats';
 import { useInView } from '../../hooks/useInView';
+import { fmtNumber, type Lang } from '../../i18n/lang';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { cx, stagger } from '../../lib/css';
 import { prefersReducedMotion } from '../../lib/media';
 import { Section } from '../ui/Section';
 import './Stats.css';
 
-const fmt = (n: number) => n.toLocaleString('pt-BR');
-
 export function Stats() {
   const [ref, inView] = useInView<HTMLDivElement>();
+  const { lang, t } = useLang();
   return (
-    <Section eyebrow="/carga" title="O NewSDC, testado antes da crise" titleId="stats-h">
+    <Section eyebrow={t(UI.statsEyebrow)} title={t(UI.statsTitle)} titleId="stats-h">
       <div className={cx('stats', inView && 'is-in')} data-stagger ref={ref}>
-        {STATS.map((s, i) => <StatItem key={s.legenda} value={s.valor} label={s.legenda} start={inView} index={i} style={stagger(i)} />)}
+        {STATS.map((s, i) => (
+          <StatItem key={s.valor} value={s.valor} label={t(s.legenda)} lang={lang} start={inView} index={i} style={stagger(i)} />
+        ))}
       </div>
     </Section>
   );
 }
 
-type ItemProps = { value: number; label: string; start: boolean; index: number; style?: CSSProperties };
+type ItemProps = { value: number; label: string; lang: Lang; start: boolean; index: number; style?: CSSProperties };
 
 /** Um número que conta do zero até o valor uma vez, quando o grupo entra na tela. */
-function StatItem({ value, label, start, index, style }: ItemProps) {
+function StatItem({ value, label, lang, start, index, style }: ItemProps) {
   const [shown, setShown] = useState(value);
 
   useEffect(() => {
@@ -42,7 +46,7 @@ function StatItem({ value, label, start, index, style }: ItemProps) {
 
   return (
     <div className="stat" style={style}>
-      <div className="stat__n">{fmt(shown)}</div>
+      <div className="stat__n">{fmtNumber(shown, lang)}</div>
       <p>{label}</p>
     </div>
   );

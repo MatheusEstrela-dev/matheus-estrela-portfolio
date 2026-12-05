@@ -1,4 +1,6 @@
 import { PROJETOS } from '../../data/projetos';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { Section } from '../ui/Section';
 import { ProjectCard } from './ProjectCard';
 import './Projects.css';
@@ -6,10 +8,11 @@ import './Projects.css';
 const SPAN = { wide: 6, half: 3, third: 2 } as const;
 
 export function Projects() {
+  const { t } = useLang();
   // cada card entra 80ms depois do vizinho da esquerda na mesma linha do grid de 6 colunas
   let col = 0;
   return (
-    <Section id="projetos" eyebrow="/projetos" title="Projetos que estão no ar e no GitHub" titleId="projetos-h">
+    <Section id="projetos" eyebrow={t(UI.projectsEyebrow)} title={t(UI.projectsTitle)} titleId="projetos-h">
       <div className="projects">
         {PROJETOS.map(p => {
           const span = SPAN[p.tamanho];

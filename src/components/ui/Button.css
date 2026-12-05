@@ -4,8 +4,15 @@
 .btn--primary { background: var(--gold-grad); background-size: 160% 100%; background-position: 50% 0; border-color: #b57d0c; color: var(--accent-ink);
   transition: transform 160ms var(--ease-out), background-position 400ms var(--ease-out), border-color 150ms ease; }
 .btn svg { width: 15px; height: 15px; transition: transform 200ms var(--ease-out); }
+/* WhatsApp: o verde da marca, com texto escuro para dar contraste */
+.btn--whatsapp { background: #25d366; border-color: #1fbe5b; color: #04230f;
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease; }
+.btn--whatsapp svg { width: 17px; height: 17px; }
+.btn__sub { font: 500 13px/1 var(--mono); opacity: .8; letter-spacing: -.01em; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { border-color: rgba(255,255,255,.3); }
+  .btn--whatsapp:hover { background: #3ee27d; border-color: #25d366; }
+  .btn--whatsapp:hover svg { transform: none; }
   .btn--primary:hover { background-position: 20% 0; border-color: #dcaa10; }
   .btn:hover svg { transform: translateX(3px); }
 }

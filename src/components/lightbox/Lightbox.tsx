@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { flushSync } from 'react-dom';
 import { prefersReducedMotion } from '../../lib/media';
 import { ChevronLeft, ChevronRight, Close } from '../ui/Icons';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { LightboxContext, type LightboxItem } from './LightboxContext';
 import './Lightbox.css';
 
@@ -17,6 +19,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
   const pointerX = useRef<number | null>(null);
   const [items, setItems] = useState<LightboxItem[]>([]);
   const [at, setAt] = useState(0);
+  const { t } = useLang();
 
   const open = useCallback((list: LightboxItem[], index: number) => {
     direction.current = 0;
@@ -54,7 +57,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
       <dialog
         className="lightbox"
         id="lightbox"
-        aria-label="Foto ampliada"
+        aria-label={t(UI.lightboxLabel)}
         ref={dialog}
         onKeyDown={e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }}
         onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}
@@ -80,9 +83,9 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
             <span className="lb__count" aria-live="polite">{items.length > 1 ? `${at + 1} / ${items.length}` : ''}</span>
           </figcaption>
         </figure>
-        <button className="lb__nav lb__nav--prev" type="button" aria-label="Foto anterior" hidden={items.length < 2} onClick={() => step(-1)}><ChevronLeft /></button>
-        <button className="lb__nav lb__nav--next" type="button" aria-label="Próxima foto" hidden={items.length < 2} onClick={() => step(1)}><ChevronRight /></button>
-        <button className="lightbox__close" type="button" aria-label="Fechar" onClick={() => dialog.current?.close()}><Close /></button>
+        <button className="lb__nav lb__nav--prev" type="button" aria-label={t(UI.prevPhoto)} hidden={items.length < 2} onClick={() => step(-1)}><ChevronLeft /></button>
+        <button className="lb__nav lb__nav--next" type="button" aria-label={t(UI.nextPhoto)} hidden={items.length < 2} onClick={() => step(1)}><ChevronRight /></button>
+        <button className="lightbox__close" type="button" aria-label={t(UI.close)} onClick={() => dialog.current?.close()}><Close /></button>
       </dialog>
     </LightboxContext.Provider>
   );

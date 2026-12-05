@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import { EXPERIENCIAS } from '../../data/experiencias';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { prefersReducedMotion } from '../../lib/media';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { Section } from '../ui/Section';
 import { Job } from './Job';
 import './Experience.css';
@@ -13,6 +15,7 @@ export function Experience() {
   const steps = useRef<HTMLElement[]>([]);
   // começa em 0 no servidor e no navegador (o HTML pré-renderizado tem que bater com o React)
   const [lit, setLit] = useState(0);
+  const { t } = useLang();
 
   useScrollFrame(vh => {
     // com menos movimento pedido, tudo já aparece aceso e a linha fica cheia (pelo CSS)
@@ -26,7 +29,7 @@ export function Experience() {
   });
 
   return (
-    <Section id="trajetoria" eyebrow="/experiencia" title="Experiência, da infraestrutura à arquitetura de software" titleId="trajetoria-h">
+    <Section id="trajetoria" eyebrow={t(UI.xpEyebrow)} title={t(UI.xpTitle)} titleId="trajetoria-h">
       <div className="road" id="xp" ref={road}>
         <div className="road__line" aria-hidden="true"><i ref={fill} /></div>
         {EXPERIENCIAS.map((job, i) => (

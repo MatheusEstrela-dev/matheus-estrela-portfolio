@@ -1,0 +1,13 @@
+/* switch PT | EN: uma pílula com o "polegar" dourado que desliza para o idioma ativo */
+.lang { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; flex: none; height: 34px; padding: 3px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: rgba(255, 236, 170, .03); }
+.lang__thumb { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px;
+  background: var(--gold-grad); background-size: 160% 100%; background-position: 50% 0; box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset;
+  transition: transform 280ms var(--ease-out); }
+.lang[data-lang="en"] .lang__thumb { transform: translateX(100%); }
+.lang a { position: relative; z-index: 1; display: grid; place-items: center; min-width: 32px; padding: 0 9px; border-radius: 999px;
+  font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); text-decoration: none; transition: color 200ms ease; }
+.lang a[aria-current] { color: var(--accent-ink); }
+@media (hover: hover) and (pointer: fine) { .lang a:not([aria-current]):hover { color: var(--ink); } }
+.lang a:focus-visible { outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .lang__thumb { transition: none; } }

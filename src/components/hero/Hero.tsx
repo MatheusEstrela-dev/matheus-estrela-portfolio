@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { SITE, STACK } from '../../data/site';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { vars } from '../../lib/css';
 import { Button } from '../ui/Button';
 import { Trophy } from '../ui/Icons';
@@ -8,7 +10,10 @@ import './Hero.css';
 const d = (ms: number) => vars({ '--d': `${ms}ms` });
 
 export function Hero() {
-  // a entrada do hero roda uma vez: dois quadros depois de montar, o <html> ganha .loaded
+  const { lang, t } = useLang();
+
+  // a entrada do hero roda uma vez. No site publicado o script do index.html já fez isso;
+  // no `npm run dev` (página sem pré-renderização) quem faz é este efeito.
   useEffect(() => {
     let inner = 0;
     const outer = requestAnimationFrame(() => {
@@ -21,24 +26,26 @@ export function Hero() {
     <section className="hero" id="topo" aria-labelledby="hero-h">
       <div className="wrap hero__grid">
         <div>
-          <p className="eyebrow" data-in style={d(0)}>Belo Horizonte, MG · Tecnólogo em ADS pela PUC Minas</p>
+          <p className="eyebrow" data-in style={d(0)}>{t(UI.heroEyebrow)}</p>
           <h1 id="hero-h">
-            <span className="line"><span style={d(80)}>Sistemas que</span></span>
-            <span className="line"><span style={d(160)}>não podem cair,</span></span>
-            <span className="line"><span className="gold" style={d(240)}>do código ao deploy.</span></span>
+            <span className="line"><span style={d(80)}>{t(UI.heroLine1)}</span></span>
+            <span className="line"><span style={d(160)}>{t(UI.heroLine2)}</span></span>
+            <span className="line"><span className="gold" style={d(240)}>{t(UI.heroLine3)}</span></span>
           </h1>
           <p className="hero__lead" data-in style={d(420)}>
-            Sou <strong>Matheus Estrela</strong>, dev full stack e arquiteto de software, responsável pelo <strong>novo SDC</strong>, o sistema da Defesa Civil de Minas Gerais, em Laravel, Vue e Swoole.
+            {lang === 'en'
+              ? <>I'm <strong>Matheus Estrela</strong>, a full stack developer and software architect, responsible for the <strong>new SDC</strong>, the Minas Gerais Civil Defense system, built with Laravel, Vue and Swoole.</>
+              : <>Sou <strong>Matheus Estrela</strong>, dev full stack e arquiteto de software, responsável pelo <strong>novo SDC</strong>, o sistema da Defesa Civil de Minas Gerais, em Laravel, Vue e Swoole.</>}
           </p>
           <div className="hero__actions" data-in style={d(500)}>
-            <Button variant="primary" href="#projetos" arrow>Ver projetos</Button>
+            <Button variant="primary" href="#projetos" arrow>{t(UI.seeProjects)}</Button>
             <Button href={SITE.github}>GitHub</Button>
           </div>
-          <ul className="hero__stack" aria-label="Tecnologias principais">
-            {STACK.map((t, i) => (
-              <li className="tech" key={t.src} style={vars({ '--i': i })}>
-                <img src={t.src} alt="" width={16} height={16} />
-                {t.nome}
+          <ul className="hero__stack" aria-label={t(UI.stackLabel)}>
+            {STACK.map((tech, i) => (
+              <li className="tech" key={tech.src} style={vars({ '--i': i })}>
+                <img src={tech.src} alt="" width={16} height={16} />
+                {tech.nome}
               </li>
             ))}
           </ul>
@@ -49,11 +56,12 @@ export function Hero() {
   );
 }
 
-const PORTRAIT_SRCSET = 'fotos/perfil-420.webp 420w, fotos/perfil-840.webp 840w, fotos/perfil.webp 1000w';
+const PORTRAIT_SRCSET = '/fotos/perfil-420.webp 420w, /fotos/perfil-840.webp 840w, /fotos/perfil.webp 1000w';
 // no celular a foto tem min(260px, 70% da tela); no desktop, até 420px
 const PORTRAIT_SIZES = '(max-width: 860px) min(260px, 70vw), 420px';
 
 function Portrait() {
+  const { t } = useLang();
   return (
     <div className="portrait" style={d(200)}>
       <div className="portrait__light" aria-hidden="true" />
@@ -63,15 +71,15 @@ function Portrait() {
           Para trocar, salve outra quadrada com o mesmo nome e gere as duas versões menores.
           O mesmo srcSet/sizes está no <link rel="preload"> do index.html. */}
       <img
-        src="fotos/perfil-840.webp"
+        src="/fotos/perfil-840.webp"
         srcSet={PORTRAIT_SRCSET}
         sizes={PORTRAIT_SIZES}
-        alt="Matheus Estrela de blazer azul-marinho, sorrindo"
+        alt={t(UI.portraitAlt)}
         width={1000}
         height={1000}
         fetchPriority="high"
       />
-      <a className="portrait__chip" href="#certificados"><Trophy className="chip-ic" />Projeto destaque · PUC Minas</a>
+      <a className="portrait__chip" href="#certificados"><Trophy className="chip-ic" />{t(UI.awardChip)}</a>
     </div>
   );
 }

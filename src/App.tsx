@@ -13,6 +13,9 @@ import { Gallery } from './components/gallery/Gallery';
 import { Contact } from './components/contact/Contact';
 import { LightboxProvider } from './components/lightbox/Lightbox';
 import { useEffect } from 'react';
+import type { Lang } from './i18n/lang';
+import { LangProvider, useLang } from './i18n/LangContext';
+import { UI } from './i18n/ui';
 
 /**
  * Abrir o site já com uma âncora (ex.: /#certificados) leva direto à seção.
@@ -26,25 +29,33 @@ function useScrollToHash() {
   }, []);
 }
 
-export function App() {
+function SkipLink() {
+  const { t } = useLang();
+  return <a className="skip" href="#conteudo">{t(UI.skip)}</a>;
+}
+
+/** A página inteira, no idioma inicial dado pelo endereço (/ = português, /en/ = inglês). */
+export function App({ lang }: { lang: Lang }) {
   useScrollToHash();
   return (
-    <LightboxProvider>
-      <a className="skip" href="#conteudo">Pular para o conteúdo</a>
-      <ScrollProgress />
-      <Nav />
-      <main id="conteudo">
-        <Hero />
-        <Skills />
-        <Projects />
-        <Stats />
-        <Statement />
-        <Experience />
-        <Testimonials />
-        <Certificates />
-        <Gallery />
-        <Contact />
-      </main>
-    </LightboxProvider>
+    <LangProvider initial={lang}>
+      <LightboxProvider>
+        <SkipLink />
+        <ScrollProgress />
+        <Nav />
+        <main id="conteudo">
+          <Hero />
+          <Skills />
+          <Projects />
+          <Stats />
+          <Statement />
+          <Experience />
+          <Testimonials />
+          <Certificates />
+          <Gallery />
+          <Contact />
+        </main>
+      </LightboxProvider>
+    </LangProvider>
   );
 }

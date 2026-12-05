@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { NAV_LINKS } from '../../data/site';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
+import { useLang } from '../../i18n/LangContext';
+import { UI } from '../../i18n/ui';
 import { Button } from '../ui/Button';
 import { LogoStar } from '../ui/Icons';
+import { LangSwitch } from './LangSwitch';
 import './Nav.css';
 
 /**
@@ -27,19 +30,23 @@ function useActiveSection() {
 
 export function Nav() {
   const active = useActiveSection();
+  const { t } = useLang();
   return (
     <header className="nav">
       <div className="wrap nav__bar">
-        <a className="logo" href="#topo" aria-label="Matheus Estrela, voltar ao início">
+        <a className="logo" href="#topo" aria-label={t(UI.logoLabel)}>
           <LogoStar className="logo__star" />
           <span>matheus<b>.</b>dev</span>
         </a>
-        <nav className="nav__links" aria-label="Principal">
+        <nav className="nav__links" aria-label={t(UI.navLabel)}>
           {NAV_LINKS.map(link => (
-            <a key={link.href} href={link.href} aria-current={link.href === active ? 'true' : undefined}>{link.label}</a>
+            <a key={link.href} href={link.href} aria-current={link.href === active ? 'true' : undefined}>{t(link.label)}</a>
           ))}
         </nav>
-        <Button variant="primary" href="#contato">Falar comigo</Button>
+        <div className="nav__actions">
+          <LangSwitch />
+          <Button variant="primary" href="#contato">{t(UI.talk)}</Button>
+        </div>
       </div>
     </header>
   );

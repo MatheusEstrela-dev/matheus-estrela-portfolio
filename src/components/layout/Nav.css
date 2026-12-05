@@ -11,6 +11,18 @@
 .nav__links a:hover { color: var(--ink); }
 /* a seção em que o visitante está fica dourada */
 .nav__links a[aria-current] { color: var(--accent); }
-/* os links + o botão precisam de ~820px: abaixo disso some a lista e fica só o botão */
+/* o switch PT | EN e o botão ficam juntos, à direita */
+.nav__actions { display: flex; align-items: center; gap: 12px; flex: none; }
 .nav__bar .btn { flex: none; }
-@media (max-width: 1000px) { .nav__links { display: none; } }
+/* links + switch + botão precisam de ~920px: abaixo disso some a lista e ficam o switch e o botão */
+@media (max-width: 1120px) { .nav__links { display: none; } }
+/* celular estreito: tudo um pouco mais compacto para caber logo, switch e botão numa linha */
+@media (max-width: 420px) {
+  .nav__bar { gap: 12px; }
+  .nav__actions { gap: 8px; }
+  .logo { gap: 8px; font-size: 16px; }
+  .logo__star { width: 22px; height: 22px; }
+  .nav__bar .btn { height: 38px; padding: 0 14px; font-size: 14px; }
+  .lang { height: 32px; }
+  .lang a { min-width: 28px; padding: 0 7px; font-size: 11px; }
+}
