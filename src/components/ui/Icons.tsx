@@ -49,8 +49,3 @@ export const LogoStar = (p: P) => (
     <path d="M16 2.5l3.9 8.5 9.3 1-7 6.4 2 9.2L16 22.9l-8.2 4.7 2-9.2-7-6.4 9.3-1z" fill="url(#logo-g)" />
   </svg>
 );
-
-/** Balão de conversa (o botão do WhatsApp). */
-export const Chat = (p: P) => (
-  <svg viewBox="0 0 24 24" {...stroke} strokeWidth="2" aria-hidden="true" {...p}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>
-);

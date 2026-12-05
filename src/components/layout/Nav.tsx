@@ -3,7 +3,7 @@ import { NAV_LINKS } from '../../data/site';
 import { useScrollFrame } from '../../hooks/useScrollFrame';
 import { useLang } from '../../i18n/LangContext';
 import { UI } from '../../i18n/ui';
-import { Button } from '../ui/Button';
+import { TalkButton } from '../contact/TalkButton';
 import { LogoStar } from '../ui/Icons';
 import { LangSwitch } from './LangSwitch';
 import './Nav.css';
@@ -45,7 +45,7 @@ export function Nav() {
         </nav>
         <div className="nav__actions">
           <LangSwitch />
-          <Button variant="primary" href="#contato">{t(UI.talk)}</Button>
+          <TalkButton />
         </div>
       </div>
     </header>

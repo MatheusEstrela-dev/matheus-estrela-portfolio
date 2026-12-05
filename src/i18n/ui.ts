@@ -11,6 +11,7 @@ export const UI = {
   navLabel: { pt: 'Principal', en: 'Main' },
   langLabel: { pt: 'Idioma', en: 'Language' },
   talk: { pt: 'Falar comigo', en: 'Get in touch' },
+  talkWhatsapp: { pt: 'Falar comigo no WhatsApp', en: 'Get in touch on WhatsApp' },
 
   // hero
   heroEyebrow: { pt: 'Belo Horizonte, MG · Pós-graduado em Arquitetura de Software pela PUC Minas', en: 'Belo Horizonte, Brazil · Postgraduate in Software Architecture, PUC Minas' },
