@@ -1,6 +1,7 @@
 // importados na ordem da página: o CSS de cada seção entra nessa mesma ordem
 import { ScrollProgress } from './components/layout/ScrollProgress';
 import { Nav } from './components/layout/Nav';
+import { BackToTop } from './components/layout/BackToTop';
 import { Hero } from './components/hero/Hero';
 import { Skills } from './components/skills/Skills';
 import { Projects } from './components/projects/Projects';
@@ -55,6 +56,7 @@ export function App({ lang }: { lang: Lang }) {
           <Gallery />
           <Contact />
         </main>
+        <BackToTop />
       </LightboxProvider>
     </LangProvider>
   );

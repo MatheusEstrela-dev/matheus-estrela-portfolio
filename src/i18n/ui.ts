@@ -11,6 +11,7 @@ export const UI = {
   navLabel: { pt: 'Principal', en: 'Main' },
   langLabel: { pt: 'Idioma', en: 'Language' },
   talk: { pt: 'Falar comigo', en: 'Get in touch' },
+  backToTop: { pt: 'Voltar ao topo', en: 'Back to top' },
   talkWhatsapp: { pt: 'Falar comigo no WhatsApp', en: 'Get in touch on WhatsApp' },
 
   // hero
