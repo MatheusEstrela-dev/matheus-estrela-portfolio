@@ -40,11 +40,11 @@ export function ProjectCard({ projeto: p, delay }: Props) {
       onPointerMove={onPointerMove}
     >
       <div className={cx('proj__shot wipe', inView && 'is-in')} style={d} aria-hidden="true">
-        {p.tela.tipo === 'pipeline' ? <Pipeline steps={p.tela.passos} /> : <Terminal lines={p.tela.linhas[lang]} />}
+        {p.tela.tipo === 'pipeline' ? <Pipeline steps={p.tela.passos} /> : <Terminal lines={p.tela.linhas[lang]} play={inView} />}
       </div>
       <div className="proj__body">
         <div className="proj__top">
-          <span className="proj__name">{p.nome}</span>
+          <span className="proj__name">{t(p.nome)}</span>
           {p.status
             ? <span className="proj__status"><i aria-hidden="true" />{t(p.status)}</span>
             : p.tag && <span className="proj__tag">{t(p.tag)}</span>}

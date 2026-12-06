@@ -1,4 +1,5 @@
 import { PROJETOS } from '../../data/projetos';
+import { keyOf } from '../../i18n/lang';
 import { useLang } from '../../i18n/LangContext';
 import { UI } from '../../i18n/ui';
 import { Section } from '../ui/Section';
@@ -18,7 +19,7 @@ export function Projects() {
           const span = SPAN[p.tamanho];
           const delay = (col / span) * 80;
           col = (col + span) % 6;
-          return <ProjectCard key={p.nome} projeto={p} delay={delay} />;
+          return <ProjectCard key={keyOf(p.nome)} projeto={p} delay={delay} />;
         })}
       </div>
     </Section>

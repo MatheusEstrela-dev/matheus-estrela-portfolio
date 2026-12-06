@@ -37,7 +37,7 @@ export const UI = {
 
   // números
   statsEyebrow: { pt: '/carga', en: '/load' },
-  statsTitle: { pt: 'O NewSDC, testado antes da crise', en: 'NewSDC, tested before the crisis' },
+  statsTitle: { pt: 'O Novo SDC, testado antes da crise', en: 'The New SDC, tested before the crisis' },
 
   // frase
   statementLabel: { pt: 'Princípio da Hardness IA', en: 'Hardness IA principle' },

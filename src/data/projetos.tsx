@@ -12,7 +12,7 @@ const NBSP = ' ';
 export type PipelineStep = { nome: Text; cmd: string; tempo: string };
 
 export type Projeto = {
-  nome: string;
+  nome: Text;
   tamanho: 'wide' | 'half' | 'third';
   descricao: Txt;
   repo: string;
@@ -23,7 +23,7 @@ export type Projeto = {
 
 export const PROJETOS: Projeto[] = [
   {
-    nome: 'NewSDC',
+    nome: { pt: 'Novo SDC', en: 'New SDC' },
     tamanho: 'wide',
     status: { pt: 'Em produção no Azure', en: 'In production on Azure' },
     descricao: {
@@ -74,8 +74,8 @@ export const PROJETOS: Projeto[] = [
     tamanho: 'half',
     tag: 'Python · Locust',
     descricao: {
-      pt: 'Testes de carga e documentação de performance do NewSDC: Swoole contra FrankenPHP, índices e N+1.',
-      en: 'Load tests and performance documentation for NewSDC: Swoole vs. FrankenPHP, indexes and N+1.',
+      pt: 'Testes de carga e documentação de performance do Novo SDC: Swoole contra FrankenPHP, índices e N+1.',
+      en: 'Load tests and performance documentation for the New SDC: Swoole vs. FrankenPHP, indexes and N+1.',
     },
     repo: 'https://github.com/MatheusEstrela-dev/BotPerfomance',
     tela: {

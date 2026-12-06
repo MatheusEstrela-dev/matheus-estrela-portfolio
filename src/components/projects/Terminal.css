@@ -8,11 +8,13 @@
 .term .tl { display: block; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
 .term .caret { display: inline-block; width: 7px; height: 14px; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
-/* as linhas aparecem uma depois da outra quando o card entra na tela */
-.js .proj .tl { opacity: 0; transform: translateX(-6px); }
-.js .proj.is-in .tl { opacity: 1; transform: none; transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out); transition-delay: calc(500ms + var(--i) * 280ms); }
+/* os terminais "digitam" quando o card aparece (Terminal.tsx):
+   antes de começar, as linhas já ocupam o lugar, invisíveis, para o card não mudar de tamanho */
+.js .term[data-state="idle"] .tl { visibility: hidden; }
+.term .tl__rest { visibility: hidden; }
+/* digitando: o cursor fica aceso e não empurra o texto (ocupa zero de largura) */
+.term[data-state="typing"] .caret { animation: none; margin-right: -9px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .proj .tl { opacity: 1 !important; transform: none !important; }
   .term .caret { animation: none; }
 }

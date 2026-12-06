@@ -12,7 +12,7 @@ const RUN = 1400;  // tempo de cada etapa rodando
 const HOLD = 2200; // pausa com tudo verde antes de recomeçar
 
 /**
- * O pipeline do NewSDC: roda etapa por etapa enquanto está na tela, segura tudo verde e recomeça.
+ * O pipeline do Novo SDC: roda etapa por etapa enquanto está na tela, segura tudo verde e recomeça.
  * "current" é a etapa rodando; as anteriores estão prontas. current = passos.length: tudo pronto.
  */
 export function Pipeline({ steps }: { steps: PipelineStep[] }) {

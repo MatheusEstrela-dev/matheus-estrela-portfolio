@@ -50,9 +50,15 @@ export const EXPERIENCIAS: Experiencia[] = [
   {
     empresa: 'Cognito',
     periodo: { pt: 'jan. 2024 – hoje', en: 'Jan 2024 – present' },
-    cargo: { pt: 'Fundador', en: 'Founder' },
-    fotos: [],
+    cargo: { pt: 'Cofundador', en: 'Co-founder' },
+    fotos: [
+      { src: '/fotos/puc-equipe.webp', pos: '50% 52%', alt: {
+        pt: 'Matheus com a turma da PUC Minas, entre eles Yuji e Arthur, cofundadores da Cognito; um colega participa por chamada de vídeo',
+        en: 'Matheus with his PUC Minas classmates, including Yuji and Arthur, Cognito co-founders; one friend joins by video call' } },
+    ],
     itens: [
+      { pt: 'Cofundei a Cognito com Yuji e Arthur, colegas da PUC Minas.',
+        en: 'Co-founded Cognito with Yuji and Arthur, classmates from PUC Minas.' },
       { pt: 'Criei uma comunidade no Discord que ensina tecnologia para quem está começando.',
         en: 'Created a Discord community that teaches technology to beginners.' },
       { pt: 'Desenvolvi o site cognitocareers.com em PHP e HTML.',
