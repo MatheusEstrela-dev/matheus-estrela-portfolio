@@ -47,7 +47,7 @@ export const CERTIFICADOS: Certificado[] = [
     pdf: '/certificados/dover-projeto-destaque-puc-minas.pdf', destaque: true, logo: PUC_LOGO },
   { titulo: { pt: 'Graduação em Análise e Desenvolvimento de Sistemas', en: 'Undergraduate Degree in Systems Analysis and Development' },
     emissor: 'PUC Minas', area: AREA.formacao, data: { pt: 'jul. de 2026', en: 'Jul 2026' },
-    tipo: { pt: 'Diploma de nível superior (tecnólogo)', en: 'Higher education diploma (technologist)' },
+    tipo: { pt: 'Diploma de nível superior', en: 'Higher education diploma' },
     credencial: '338.338.f7e5a8ca2ab9',
     validar: 'https://web.sistemas.pucminas.br/SGA.Administrativo/CNC/ConsultaPublica/Index?CodigoVerificacao=338.338.f7e5a8ca2ab9&ExibirApenasConsulta=true',
     rotulo: { pt: 'Validar diploma', en: 'Verify diploma' }, logo: PUC_LOGO },
