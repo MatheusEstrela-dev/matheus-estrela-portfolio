@@ -81,6 +81,8 @@ export const EXPERIENCIAS: Experiencia[] = [
     itens: [
       { pt: 'Fiz a ponte entre as áreas de negócio e os sistemas ERP e EDR, atendendo analistas, gerentes e coordenadores.',
         en: 'Bridged the business areas and the ERP and EDR systems, supporting analysts, managers and coordinators.' },
+      { pt: 'Fiz o levantamento de regras de negócio, desenvolvi o código das soluções e modelei os bancos de dados.',
+        en: 'Gathered business rules, wrote the code for the solutions hands-on and designed the database models.' },
       { pt: 'Conduzi o onboarding e o treinamento inicial de novas equipes nos sistemas internos.',
         en: 'Led onboarding and initial training of new teams on internal systems.' },
       { pt: 'Administrei identidades e dispositivos com Active Directory e MDM em Windows, macOS e Linux.',
