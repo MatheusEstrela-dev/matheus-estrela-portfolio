@@ -34,6 +34,9 @@ const AREA = {
   gestao: { pt: 'Gestão', en: 'Management' },
 } satisfies Record<string, Txt>;
 
+// brasão da PUC Minas (do ícone oficial em pucminas.br, sem o texto, que já aparece ao lado)
+const PUC_LOGO = '/icons/pucminas.webp';
+
 const SISTEC = { pt: 'Validar no SISTEC', en: 'Verify on SISTEC' };
 
 export const CERTIFICADOS: Certificado[] = [
@@ -41,16 +44,16 @@ export const CERTIFICADOS: Certificado[] = [
     emissor: { pt: 'PUC Minas · Análise e Desenvolvimento de Sistemas', en: 'PUC Minas · Systems Analysis and Development' },
     area: AREA.premios, data: { pt: '2º sem. de 2025', en: '2nd semester 2025' },
     tipo: { pt: 'Destaque do Eixo 4', en: 'Track 4 highlight' }, papel: { pt: 'Líder da equipe de 6', en: 'Leader of a team of 6' },
-    pdf: '/certificados/dover-projeto-destaque-puc-minas.pdf', destaque: true },
+    pdf: '/certificados/dover-projeto-destaque-puc-minas.pdf', destaque: true, logo: PUC_LOGO },
   { titulo: { pt: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', en: 'Technologist Degree in Systems Analysis and Development' },
     emissor: 'PUC Minas', area: AREA.formacao, data: { pt: 'jul. de 2026', en: 'Jul 2026' }, tipo: 'Diploma',
     credencial: '338.338.f7e5a8ca2ab9',
     validar: 'https://web.sistemas.pucminas.br/SGA.Administrativo/CNC/ConsultaPublica/Index?CodigoVerificacao=338.338.f7e5a8ca2ab9&ExibirApenasConsulta=true',
-    rotulo: { pt: 'Validar diploma', en: 'Verify diploma' } },
+    rotulo: { pt: 'Validar diploma', en: 'Verify diploma' }, logo: PUC_LOGO },
   { titulo: { pt: 'Qualificação Profissional em Analista de Software (Análise e Desenvolvimento de Sistemas)', en: 'Professional Qualification: Software Analyst (Systems Analysis and Development)' },
     emissor: 'PUC Minas', area: AREA.formacao, data: { pt: 'mar. de 2026', en: 'Mar 2026' },
     credencial: '44B5DA974A068C69027B50F2C12DB27D', validar: 'https://web.sistemas.pucminas.br/GAD/DOC/Verificador',
-    rotulo: { pt: 'Validar na PUC Minas', en: 'Verify at PUC Minas' } },
+    rotulo: { pt: 'Validar na PUC Minas', en: 'Verify at PUC Minas' }, logo: PUC_LOGO },
   { titulo: 'AI Fluency: Framework & Foundations', emissor: 'Anthropic', area: AREA.ia, data: { pt: 'out. de 2026', en: 'Oct 2026' },
     credencial: 'j2idxufixzmt', validar: 'https://verify.skilljar.com/c/j2idxufixzmt', logo: '/icons/anthropic.svg' },
   { titulo: { pt: 'Imersão Inteligência Artificial, 2ª edição', en: 'Artificial Intelligence Immersion, 2nd edition' },
