@@ -14,10 +14,26 @@
 /* o switch PT | EN e o botão ficam juntos, à direita */
 .nav__actions { display: flex; align-items: center; gap: 12px; flex: none; }
 .nav__bar .btn { flex: none; }
-/* links + switch + botão precisam de ~920px: abaixo disso some a lista e ficam o switch e o botão */
-@media (max-width: 1120px) { .nav__links { display: none; } }
-/* celular estreito: tudo um pouco mais compacto para caber logo, switch e botão numa linha */
-@media (max-width: 420px) {
+/*
+ * As abas aparecem em toda tela maior que celular. Logo + abas + switch + botão ocupam ~906px;
+ * nas larguras intermediárias o menu fica mais compacto para continuar numa linha só.
+ */
+/* 1000–1099px: abas um pouco mais juntas */
+@media (min-width: 761px) and (max-width: 1099px) {
+  .nav__bar { gap: 16px; }
+  .nav__links { gap: 16px; }
+  .nav__links a { font-size: 14px; }
+}
+/* 761–999px (tablet): o logo fica só a estrela e o botão um pouco mais estreito */
+@media (min-width: 761px) and (max-width: 999px) {
+  .logo > span { display: none; }
+  .nav__bar .btn { padding: 0 16px; }
+}
+/* celular: sem as abas (como no site original); ficam o logo, o switch e o botão */
+@media (max-width: 760px) { .nav__links { display: none; } }
+/* celular: tudo um pouco mais compacto para caber logo, switch e botão numa linha, com folga
+   (o Android aumenta o texto quando a fonte do sistema está maior) */
+@media (max-width: 440px) {
   .nav__bar { gap: 12px; }
   .nav__actions { gap: 8px; }
   .logo { gap: 8px; font-size: 16px; }
@@ -26,3 +42,13 @@
   .lang { height: 32px; }
   .lang a { min-width: 28px; padding: 0 7px; font-size: 11px; }
 }
+/* celular de 360px (comum no Android): mais justo ainda */
+@media (max-width: 380px) {
+  .nav__bar { gap: 8px; }
+  .nav__actions { gap: 6px; }
+  .logo { gap: 6px; font-size: 15px; }
+  .logo__star { width: 20px; height: 20px; }
+  .nav__bar .btn { padding: 0 12px; }
+}
+/* celulares bem estreitos (320px): o logo fica só a estrela */
+@media (max-width: 345px) { .logo > span { display: none; } }
