@@ -8,10 +8,14 @@ import { cx, stagger } from '../../lib/css';
 import { useLightbox, type LightboxItem } from '../lightbox/LightboxContext';
 import { PhotoButton } from '../gallery/PhotoButton';
 import { Reveal } from '../ui/Reveal';
+import { TypeText } from '../ui/TypeText';
 
 type Props = { job: Experiencia; lit: boolean; ref?: Ref<HTMLElement> };
 
-/** Uma experiência: empresa e datas à esquerda; fotos, cargo, conquistas e tags à direita. */
+/**
+ * Uma experiência: empresa e datas à esquerda; fotos, cargo, conquistas e tags à direita.
+ * O cargo e as conquistas se datilografam uma vez, linha a linha, quando entram na tela (TypeText).
+ */
 export function Job({ job, lit, ref }: Props) {
   const [mainRef, mainIn] = useInView<HTMLDivElement>();
   const [listRef, listIn] = useInView<HTMLUListElement>();
@@ -36,12 +40,12 @@ export function Job({ job, lit, ref }: Props) {
               : <div key={i} className="photo photo--ph">{i === 0 ? t(UI.workPhoto) : t(UI.photo)}</div>)}
           </div>
         )}
-        <Reveal as="h3" className="job__role">{t(job.cargo)}</Reveal>
+        <Reveal as="h3" className="job__role"><TypeText text={t(job.cargo)} /></Reveal>
         <Reveal as="p" className="job__dates">{t(job.periodo)}</Reveal>
         <ul className={cx('job__list', listIn && 'is-in')} data-stagger ref={listRef}>
           {job.itens.map((item, i) => 'todo' in item
-            ? <li key={i} className="todo" style={stagger(i)}>{t(item.texto)}</li>
-            : <li key={i} style={stagger(i)}>{t(item)}</li>)}
+            ? <li key={i} className="todo" style={stagger(i)}><TypeText text={t(item.texto)} /></li>
+            : <li key={i} style={stagger(i)}><TypeText text={t(item)} /></li>)}
         </ul>
         {job.tags && (
           <Reveal className="job__tags">

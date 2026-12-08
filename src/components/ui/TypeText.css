@@ -1,0 +1,5 @@
+/* <TypeText>: o que ainda não foi digitado já ocupa o lugar, transparente, para a linha não pular */
+.typed__rest { color: transparent; }
+/* o cursor é um bloco dourado que não empurra o texto (a margem negativa anula a largura dele).
+   É um span comum, não inline-block: assim não cria um ponto de quebra de linha no meio da palavra. */
+.typed__caret { border-left: .55em solid var(--accent); margin-right: -.55em; }
