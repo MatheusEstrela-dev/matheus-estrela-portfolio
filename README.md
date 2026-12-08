@@ -2,7 +2,7 @@
 
 Site pessoal de Matheus Estrela, dev full stack e arquiteto de software.
 
-**No ar:** https://matheusestrela.z47.web.core.windows.net/ (português) e https://matheusestrela.z47.web.core.windows.net/en/ (English)
+**No ar:** https://matheusestrela.dev/ (português) e https://matheusestrela.dev/en/ (English)
 
 ## Stack
 
@@ -11,7 +11,7 @@ Site pessoal de Matheus Estrela, dev full stack e arquiteto de software.
 - **HTML pré-renderizado no build** (`src/entry-server.tsx` + `scripts/prerender.mjs`): o conteúdo aparece antes do JavaScript baixar, e o React só "hidrata" a página
 - **CSS puro por componente**, sem framework (tokens em `src/styles/tokens.css`)
 - Animações com `IntersectionObserver`, um único loop de scroll com `requestAnimationFrame` (`src/hooks/useScrollFrame.ts`) e View Transitions nos filtros
-- Hospedado como **site estático no Azure Storage** (Chile Central), com os arquivos de texto já enviados em gzip
+- Hospedado como **site estático no Azure Storage** (Chile Central), com os arquivos de texto já enviados em gzip, atrás da **Cloudflare** (domínio `matheusestrela.dev`, HTTPS)
 
 ## Estrutura
 

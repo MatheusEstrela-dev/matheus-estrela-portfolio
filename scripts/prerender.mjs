@@ -37,6 +37,7 @@ for (const lang of LANGS) {
   html = swap(html, /<link rel="alternate" hreflang="pt-BR" href="[^"]*">/, `<link rel="alternate" hreflang="pt-BR" href="${h.alternates.pt}">`);
   html = swap(html, /<link rel="alternate" hreflang="en" href="[^"]*">/, `<link rel="alternate" hreflang="en" href="${h.alternates.en}">`);
   html = swap(html, /<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${h.alternates.pt}">`);
+  html = html.replace('</head>', `<script type="application/ld+json">${h.jsonLd}</script>\n</head>`);
   html = html.replace(marker, `<div id="root">${render(lang)}</div>`);
 
   const out = resolve(root, 'dist', lang === 'pt' ? '' : lang, 'index.html');
