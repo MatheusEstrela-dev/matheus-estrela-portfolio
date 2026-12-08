@@ -45,7 +45,7 @@ export const PROJETOS: Projeto[] = [
     },
   },
   {
-    // projeto destaque da PUC Minas (Eixo 4); o repositório é privado, na organização da PUC
+    // projeto destaque da PUC Minas (Eixo 4): cópia pública e sem credenciais do repositório da equipe
     nome: 'Dover',
     tamanho: 'wide',
     tag: 'FastAPI · GraphQL',
@@ -53,7 +53,7 @@ export const PROJETOS: Projeto[] = [
       pt: 'Projeto destaque da PUC Minas: API distribuída em FastAPI e GraphQL (Strawberry) com MongoDB, que conecta clientes a prestadores de serviço, com app mobile, site e dashboard. Liderei a equipe de 6.',
       en: 'PUC Minas featured project: a distributed API in FastAPI and GraphQL (Strawberry) with MongoDB that connects clients to service providers, with a mobile app, website and dashboard. I led the team of 6.',
     },
-    nota: { pt: 'Repositório privado · PUC Minas', en: 'Private repository · PUC Minas' },
+    repo: 'https://github.com/MatheusEstrela-dev/dover',
     tela: {
       tipo: 'terminal',
       linhas: {
