@@ -3,6 +3,7 @@ import { SITE } from '../../data/site';
 import { useLang } from '../../i18n/LangContext';
 import { UI } from '../../i18n/ui';
 import { Button } from '../ui/Button';
+import { Mail } from '../ui/Icons';
 import { Reveal } from '../ui/Reveal';
 import { TalkButton } from './TalkButton';
 import './Contact.css';
@@ -26,6 +27,10 @@ export function Contact() {
         <Reveal as="h2" id="contato-h">{t(UI.contactTitle)}</Reveal>
         <Reveal className="contact__row" delay={100}>
           <TalkButton arrow />
+          {/* e-mail para quem não usa WhatsApp (recrutadores de fora, principalmente) */}
+          <Button href={`mailto:${SITE.email}?subject=${encodeURIComponent(t(UI.emailSubject))}`} aria-label={`${t(UI.emailLabel)} ${SITE.email}`}>
+            <Mail />{SITE.email}
+          </Button>
           <Button href={SITE.linkedin}>LinkedIn</Button>
           <Button href={SITE.github}>GitHub</Button>
         </Reveal>

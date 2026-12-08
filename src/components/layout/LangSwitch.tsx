@@ -32,11 +32,11 @@ export function LangSwitch() {
           hrefLang={HTML_LANG[o.lang]}
           lang={HTML_LANG[o.lang]}
           title={o.name}
-          aria-label={o.name}
           aria-current={o.lang === lang ? 'true' : undefined}
           onClick={onClick(o.lang)}
         >
           {o.label}
+          <span className="sr-only"> · {o.name}</span>
         </a>
       ))}
     </nav>

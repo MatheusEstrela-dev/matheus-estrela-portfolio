@@ -7,11 +7,13 @@ import type { Txt } from './lang';
 export const UI = {
   // geral
   skip: { pt: 'Pular para o conteúdo', en: 'Skip to content' },
-  logoLabel: { pt: 'Matheus Estrela, voltar ao início', en: 'Matheus Estrela, back to top' },
+  logoLabel: { pt: 'matheus.dev, voltar ao início', en: 'matheus.dev, back to top' },
   navLabel: { pt: 'Principal', en: 'Main' },
   langLabel: { pt: 'Idioma', en: 'Language' },
   talk: { pt: 'Falar comigo', en: 'Get in touch' },
   backToTop: { pt: 'Voltar ao topo', en: 'Back to top' },
+  emailSubject: { pt: 'Contato pelo portfólio', en: 'Contact from your portfolio' },
+  emailLabel: { pt: 'Enviar e-mail para', en: 'Send an e-mail to' },
   talkWhatsapp: { pt: 'Falar comigo no WhatsApp', en: 'Get in touch on WhatsApp' },
 
   // hero

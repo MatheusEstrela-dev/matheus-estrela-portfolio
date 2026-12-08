@@ -8,4 +8,6 @@
   .btn:hover { border-color: rgba(255,255,255,.3); }
   .btn--primary:hover { background-position: 20% 0; border-color: #dcaa10; }
   .btn:hover svg { transform: translateX(3px); }
+  /* ícone antes do texto (ex.: e-mail) não anda; só a seta depois do texto */
+  .btn:hover svg:first-child { transform: none; }
 }

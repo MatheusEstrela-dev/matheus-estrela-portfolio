@@ -5,7 +5,7 @@
   --card: #100e09;
   --ink: #f5f1e6;
   --muted: #a39d8f;
-  --dim: #6e685c;
+  --dim: #857f72;            /* texto apagado: ~5,5:1 sobre o fundo (WCAG pede 4,5:1 para texto pequeno) */
   --line: rgba(255, 236, 170, .08);
   --line-2: rgba(255, 236, 170, .16);
   --accent: #ffd700;          /* dourado: troque aqui para mudar a cor de destaque do site inteiro */

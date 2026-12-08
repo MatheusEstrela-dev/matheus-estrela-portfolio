@@ -29,6 +29,14 @@ for (const lang of LANGS) {
   html = swap(html, /<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(h.title)}">`);
   html = swap(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(h.ogDescription)}">`);
   html = swap(html, /<meta property="og:locale" content="[^"]*">/, `<meta property="og:locale" content="${h.ogLocale}">`);
+  // endereços completos: LinkedIn e WhatsApp não aceitam imagem de prévia com endereço relativo
+  html = swap(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${h.url}">`);
+  html = swap(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${h.image}">`);
+  html = swap(html, /<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${h.image}">`);
+  html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${h.url}">`);
+  html = swap(html, /<link rel="alternate" hreflang="pt-BR" href="[^"]*">/, `<link rel="alternate" hreflang="pt-BR" href="${h.alternates.pt}">`);
+  html = swap(html, /<link rel="alternate" hreflang="en" href="[^"]*">/, `<link rel="alternate" hreflang="en" href="${h.alternates.en}">`);
+  html = swap(html, /<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${h.alternates.pt}">`);
   html = html.replace(marker, `<div id="root">${render(lang)}</div>`);
 
   const out = resolve(root, 'dist', lang === 'pt' ? '' : lang, 'index.html');
@@ -36,5 +44,24 @@ for (const lang of LANGS) {
   await writeFile(out, html);
   console.log(`prerender: ${lang} → ${out.slice(root.length + 1)}`);
 }
+
+// robots.txt e sitemap.xml com as duas versões (o Google liga a PT à EN pelos hreflang)
+const { alternates } = head('pt');
+const site = alternates.pt.replace(/\/$/, '');
+await writeFile(resolve(root, 'dist/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
+const links = `    <xhtml:link rel="alternate" hreflang="pt-BR" href="${alternates.pt}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${alternates.en}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${alternates.pt}"/>`;
+await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>${alternates.pt}</loc>
+${links}
+  </url>
+  <url>
+    <loc>${alternates.en}</loc>
+${links}
+  </url>
+</urlset>
+`);
+console.log('prerender: robots.txt e sitemap.xml');
 
 await rm(resolve(root, 'dist-ssr'), { recursive: true, force: true });

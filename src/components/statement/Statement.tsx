@@ -22,7 +22,7 @@ export function Statement() {
     const p = Math.min(1, Math.max(0, (-r.top / (r.height - vh)) * 1.15));
     const lit = p * live.length;
     live.forEach((w, i) => {
-      w.style.opacity = (0.16 + 0.84 * Math.min(1, Math.max(0, lit - i))).toFixed(3);
+      w.style.opacity = (0.38 + 0.62 * Math.min(1, Math.max(0, lit - i))).toFixed(3);
     });
   });
 

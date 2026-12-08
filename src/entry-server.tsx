@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
-import { HTML_LANG, type Lang } from './i18n/lang';
-import { META } from './i18n/meta';
+import { HTML_LANG, pathFor, type Lang } from './i18n/lang';
+import { META, SHARE_IMAGE, SITE_URL } from './i18n/meta';
 
 /* Usado só no build (scripts/prerender.mjs): gera o HTML de cada idioma para ir direto no index.html. */
 
@@ -23,5 +23,8 @@ export function head(lang: Lang) {
     description: META.description[lang],
     ogDescription: META.ogDescription[lang],
     ogLocale: lang === 'en' ? 'en_US' : 'pt_BR',
+    url: SITE_URL + pathFor(lang),
+    image: SITE_URL + SHARE_IMAGE[lang],
+    alternates: { pt: SITE_URL + pathFor('pt'), en: SITE_URL + pathFor('en') },
   };
 }

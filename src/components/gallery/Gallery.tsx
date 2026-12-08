@@ -62,9 +62,9 @@ function GalleryPhoto({ foto: f, index, hidden, forceIn, onOpen }: PhotoProps) {
   );
   const caption = f.legenda ? t(f.legenda) : '';
   return (
-    <PhotoButton ref={ref} src={f.src} alt={t(f.alt)} pos={f.pos} label={`${t(UI.enlarge)}: ${caption || t(f.alt)}`} onOpen={onOpen}
+    <PhotoButton ref={ref} src={f.src} alt={t(f.alt)} pos={f.pos} label={caption ? `${caption} ${t(f.cat)}. ${t(UI.enlarge)}` : `${t(UI.enlarge)}: ${t(f.alt)}`} onOpen={onOpen}
       className={cx('reveal', (inView || forceIn) && 'is-in')} style={style} hidden={hidden} fadeIn>
-      {caption && <span className="photo__cap" aria-hidden="true"><b>{caption}</b><em>{t(f.cat)}</em></span>}
+      {caption && <span className="photo__cap" aria-hidden="true"><b>{caption}</b>{' '}<em>{t(f.cat)}</em></span>}
     </PhotoButton>
   );
 }

@@ -33,7 +33,7 @@ up 'static/*.css' "$IMMUTABLE" 'text/css; charset=utf-8' gzip
 up 'icons/*.svg' "$MONTH" 'image/svg+xml' gzip
 up 'favicon.svg' "$MONTH" 'image/svg+xml' gzip
 # fotos (webp/jpg) e PDF já são comprimidos: sobem como estão, com o tipo adivinhado pela extensão
-for p in 'fotos/*' 'certificados/*' 'icons/*.webp' 'icons/*.png' 'share.jpg'; do
+for p in 'fotos/*' 'certificados/*' 'icons/*.webp' 'icons/*.png' 'share*.jpg' 'robots.txt' 'sitemap.xml'; do
   up "$p" "$MONTH"
 done
 # o HTML sempre revalida, então a versão nova aparece na hora

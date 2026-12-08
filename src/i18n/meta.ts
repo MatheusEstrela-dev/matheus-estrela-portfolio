@@ -1,4 +1,13 @@
-import type { Txt } from './lang';
+import type { Lang, Txt } from './lang';
+
+/**
+ * Endereço público do site, sem barra no final. TROQUE AQUI se mudar para um domínio próprio:
+ * ele vai nas tags de compartilhamento (LinkedIn, WhatsApp), no canonical e nos hreflang.
+ */
+export const SITE_URL = 'https://matheusestrela.z47.web.core.windows.net';
+
+/** Imagem de prévia (1200x630) de cada idioma, em public/. */
+export const SHARE_IMAGE: Record<Lang, string> = { pt: '/share.jpg', en: '/share-en.jpg' };
 
 /* Título e descrição da página em cada idioma (vão no <head> e nos cartões de compartilhamento). */
 export const META: Record<'title' | 'description' | 'ogDescription', Txt> = {
