@@ -21,19 +21,23 @@ if (!template.includes(marker)) throw new Error(`prerender: não achei ${marker}
  *   assinatura (sha256) do seu texto. Um script injetado de fora não roda.
  * - estilos: arquivos do site e estilos embutidos (o HTML usa style="" para as variáveis das
  *   animações).
- * - fontes, imagens, conexões e o resto: só do próprio site. Nenhum terceiro.
+ * - fontes, imagens, conexões e o resto: só do próprio site.
+ * - a única exceção é o Web Analytics do Cloudflare (contagem de visitas, sem cookie): o próprio
+ *   Cloudflare põe o script na página, e ele já é quem entrega o site, então ninguém novo vê o acesso.
  * Precisa ser calculada depois de o HTML ficar pronto, porque as assinaturas dependem dele.
  */
+const CF_ANALYTICS = { script: 'https://static.cloudflareinsights.com', connect: 'https://cloudflareinsights.com' };
+
 function csp(html) {
   const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
   const hashes = inline.map(m => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
   return [
     "default-src 'self'",
-    `script-src 'self' ${hashes.join(' ')}`,
+    `script-src 'self' ${hashes.join(' ')} ${CF_ANALYTICS.script}`,
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     "img-src 'self' data:",
-    "connect-src 'self'",
+    `connect-src 'self' ${CF_ANALYTICS.connect}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

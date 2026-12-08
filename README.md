@@ -46,7 +46,8 @@ do IndexNow (Bing, Yandex e quem usa o Bing) que as páginas mudaram.
 ## Segurança
 
 - **CSP** no `<head>` de cada página, gerada no build (`scripts/prerender.mjs`): só roda script do próprio site
-  e os scripts embutidos com hash conhecido. Fontes, imagens e estilos também só do próprio site.
+  e os scripts embutidos com hash conhecido. Fontes, imagens e estilos também só do próprio site. A única
+  exceção é o Web Analytics do Cloudflare (contagem de visitas, sem cookie), que o próprio Cloudflare insere.
 - **Sem terceiros:** as fontes (Reddit Sans e JetBrains Mono) vêm do npm (`@fontsource-variable`) e são
   servidas pelo próprio site. Nenhum dado do visitante vai para o Google ou outro serviço.
 - **Dependabot** ligado no GitHub: avisa e abre PR quando uma dependência tem falha conhecida.
