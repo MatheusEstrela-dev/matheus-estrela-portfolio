@@ -8,7 +8,7 @@ import { ArrowUp } from '../ui/Icons';
 import './BackToTop.css';
 
 /**
- * A setinha flutuante de "voltar ao topo" (só no celular e tablet, pelo CSS).
+ * A setinha flutuante de "voltar ao topo", no celular e no desktop.
  * Aparece depois que o visitante rolou umas três telas e fica até o fim da página.
  */
 export function BackToTop() {
