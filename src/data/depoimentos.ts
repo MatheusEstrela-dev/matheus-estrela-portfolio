@@ -58,6 +58,6 @@ export const DEPOIMENTOS: Depoimento[] = [
   { nome: 'Aline Pinho', lang: 'pt',
     foto: '/fotos/depoimentos/aline-pinho.webp', linkedin: 'https://www.linkedin.com/in/aline-pinho-0166a2217',
     cargo: { pt: 'Desenvolvimento e Performance · Onboarding', en: 'Development & Performance · Onboarding' },
-    contexto: { pt: 'Mesma equipe de Matheus', en: 'Same team as Matheus' },
+    contexto: 'Banco Mercantil',
     texto: ['Matheus e eu trabalhamos no mesmo projeto, sempre atento aos detalhes, pró ativo e muito disposto a contribuir. Sua visão analítica e estratégica faziam toda a diferença nas entregas do dia a dia.'] },
 ];
