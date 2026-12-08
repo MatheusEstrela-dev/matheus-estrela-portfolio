@@ -50,5 +50,16 @@
   .logo__star { width: 20px; height: 20px; }
   .nav__bar .btn { padding: 0 12px; }
 }
-/* celulares bem estreitos (320px): o logo fica só a estrela */
-@media (max-width: 345px) { .logo > span { display: none; } }
+/* celulares de 320–360px (ex.: 336px com tela de alta densidade): tudo menor, mas o "matheus.dev" fica */
+@media (max-width: 360px) {
+  .nav__bar { gap: 6px; }
+  .nav__actions { gap: 5px; }
+  .logo { gap: 5px; font-size: 14px; }
+  .logo__star { width: 18px; height: 18px; }
+  .lang { height: 30px; padding: 2px; }
+  .lang__thumb { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); }
+  .lang a { min-width: 26px; padding: 0 5px; }
+  .nav__bar .btn { height: 36px; padding: 0 10px; font-size: 13px; }
+}
+/* só em telas abaixo de 320px o logo vira apenas a estrela */
+@media (max-width: 319px) { .logo > span { display: none; } }
