@@ -3,7 +3,7 @@ import type { Txt } from '../i18n/lang';
 /* Links e textos gerais do site. */
 export const SITE = {
   nome: 'Matheus Estrela',
-  email: 'omatheuestrela@gmail.com',
+  email: 'omatheusestrela@gmail.com',
   github: 'https://github.com/MatheusEstrela-dev',
   linkedin: 'https://www.linkedin.com/in/matheus-estrela-32072a104/',
   // WhatsApp Business (é para onde vão os botões "Falar comigo"): o número no formato do wa.me
