@@ -1,6 +1,5 @@
-import { useState } from 'react';
 import { NAV_LINKS } from '../../data/site';
-import { useScrollFrame } from '../../hooks/useScrollFrame';
+import { useActiveSection } from '../../hooks/useActiveSection';
 import { useLang } from '../../i18n/LangContext';
 import { UI } from '../../i18n/ui';
 import { TalkButton } from '../contact/TalkButton';
@@ -8,28 +7,13 @@ import { LogoStar } from '../ui/Icons';
 import { LangSwitch } from './LangSwitch';
 import './Nav.css';
 
-/**
- * Qual link do menu está ativo: a última seção cujo topo já passou de 40% da tela.
- * No hero (antes de /skills) e no contato (depois de /fotos) nenhum fica ativo.
- */
-function useActiveSection() {
-  const [active, setActive] = useState<string | null>(null);
-  useScrollFrame(vh => {
-    const line = vh * 0.4;
-    let current: string | null = null;
-    for (const { href } of NAV_LINKS) {
-      const el = document.querySelector(href);
-      if (el && el.getBoundingClientRect().top <= line) current = href;
-    }
-    const contact = document.getElementById('contato');
-    if (contact && contact.getBoundingClientRect().top <= line) current = null;
-    setActive(current);
-  });
-  return active;
-}
+// o contato entra na conta só para desligar o menu quando ele chega (não tem aba própria)
+const SPY = [...NAV_LINKS.map(l => l.href), '#contato'];
 
 export function Nav() {
-  const active = useActiveSection();
+  // qual aba fica dourada: nenhuma no hero (antes de Skills) e nenhuma no contato (depois de Fotos)
+  const current = useActiveSection(SPY);
+  const active = current === '#contato' ? null : current;
   const { t } = useLang();
   return (
     <header className="nav">

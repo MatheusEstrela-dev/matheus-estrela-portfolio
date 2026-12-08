@@ -12,6 +12,11 @@ export const UI = {
   langLabel: { pt: 'Idioma', en: 'Language' },
   talk: { pt: 'Falar comigo', en: 'Get in touch' },
   backToTop: { pt: 'Voltar ao topo', en: 'Back to top' },
+  // índice lateral do celular (SectionRail)
+  railLabel: { pt: 'Seções da página', en: 'Page sections' },
+  railOpen: { pt: 'Ir para uma seção', en: 'Jump to a section' },
+  railHome: { pt: 'Início', en: 'Home' },
+  railContact: { pt: 'Contato', en: 'Contact' },
   emailSubject: { pt: 'Contato pelo portfólio', en: 'Contact from your portfolio' },
   emailLabel: { pt: 'Enviar e-mail para', en: 'Send an e-mail to' },
   talkWhatsapp: { pt: 'Falar comigo no WhatsApp', en: 'Get in touch on WhatsApp' },
