@@ -39,10 +39,6 @@ export const Close = (p: P) => (
   <svg viewBox="0 0 24 24" {...stroke} strokeWidth="2" aria-hidden="true" {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
 
-export const Mail = (p: P) => (
-  <svg viewBox="0 0 24 24" {...stroke} strokeWidth="2" aria-hidden="true" {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-);
-
 export const LogoStar = (p: P) => (
   <svg viewBox="0 0 32 32" aria-hidden="true" {...p}>
     <defs>
