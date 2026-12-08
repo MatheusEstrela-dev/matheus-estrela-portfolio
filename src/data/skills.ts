@@ -10,10 +10,10 @@ export const SKILLS: Skill[] = [
   { cmd: 'vue', href: '#projetos', descricao: {
     pt: 'Interfaces em Vue 3 com Inertia.js e TypeScript.',
     en: 'Interfaces in Vue 3 with Inertia.js and TypeScript.' } },
-  // a API de fluxo do novo SDC (Swagger) está na experiência da Defesa Civil: a linha leva até lá
-  { cmd: 'api', href: '#trajetoria', descricao: {
-    pt: 'APIs REST documentadas com Swagger e GraphQL, em Laravel, FastAPI e Strawberry, consumidas pelas interfaces em Vue.',
-    en: 'REST APIs documented with Swagger, and GraphQL, in Laravel, FastAPI and Strawberry, consumed by Vue interfaces.' } },
+  // APIs: a de fluxo do novo SDC (Swagger) e a GraphQL do Dover, os dois primeiros projetos
+  { cmd: 'api', href: '#projetos', descricao: {
+    pt: 'APIs REST com Swagger e GraphQL: a API de fluxo do novo SDC e a API do Dover em FastAPI e Strawberry.',
+    en: "REST APIs with Swagger and GraphQL: the new SDC's workflow API and Dover's API in FastAPI and Strawberry." } },
   { cmd: { pt: 'automacao', en: 'automation' }, href: '#projetos', descricao: {
     pt: 'Bots em Python com Playwright que trabalham sozinhos e avisam no Telegram.',
     en: 'Python bots with Playwright that work on their own and report on Telegram.' } },

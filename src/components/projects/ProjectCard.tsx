@@ -51,7 +51,9 @@ export function ProjectCard({ projeto: p, delay }: Props) {
         </div>
         <p>{t(p.descricao)}</p>
         <div className="proj__links">
-          <a target="_blank" rel="noopener" href={p.repo}><GitHub />{t(UI.viewCode)}</a>
+          {p.repo
+            ? <a target="_blank" rel="noopener" href={p.repo}><GitHub />{t(UI.viewCode)}</a>
+            : p.nota && <span className="proj__note">{t(p.nota)}</span>}
         </div>
       </div>
     </article>

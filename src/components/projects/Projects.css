@@ -17,6 +17,8 @@
 .proj__links { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
 .proj__links a { font-size: 13px; text-decoration: none; padding: 7px 11px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); transition: background-color 150ms ease; }
 .proj__links a:hover { background: rgba(255,255,255,.05); }
+/* no lugar do botão de código quando o repositório não é público */
+.proj__note { font: 12px/1 var(--mono); color: var(--muted); padding: 8px 11px; border: 1px dashed var(--line-2); border-radius: 8px; }
 @media (max-width: 860px) { .proj, .proj--third { grid-column: span 6; } .proj__shot { aspect-ratio: 16 / 10; } }
 
 /* as telas desenhadas dentro dos cards (até entrarem prints de verdade) */
