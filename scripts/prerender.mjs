@@ -3,6 +3,7 @@
 //   dist/en/index.html  → inglês
 // Cada uma já traz o conteúdo dentro do <div id="root"> e o <head> no idioma certo,
 // então aparece antes do JavaScript baixar e os buscadores leem as duas versões.
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -13,6 +14,32 @@ const { render, head, LANGS } = await import(pathToFileURL(resolve(root, 'dist-s
 const template = await readFile(resolve(root, 'dist/index.html'), 'utf8');
 const marker = '<div id="root"></div>';
 if (!template.includes(marker)) throw new Error(`prerender: não achei ${marker} em dist/index.html`);
+
+/*
+ * Política de segurança de conteúdo (CSP), no <head> de cada página:
+ * - scripts: só os arquivos do próprio site e os scripts embutidos desta página, cada um pela
+ *   assinatura (sha256) do seu texto. Um script injetado de fora não roda.
+ * - estilos: arquivos do site, Google Fonts e estilos embutidos (o HTML usa style="" para as
+ *   variáveis das animações).
+ * - fontes do Google Fonts; imagens, conexões e o resto só do próprio site.
+ * Precisa ser calculada depois de o HTML ficar pronto, porque as assinaturas dependem dele.
+ */
+function csp(html) {
+  const inline = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)];
+  const hashes = inline.map(m => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  return [
+    "default-src 'self'",
+    `script-src 'self' ${hashes.join(' ')}`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data:",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    'upgrade-insecure-requests',
+  ].join('; ');
+}
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const swap = (html, pattern, value) => {
@@ -39,6 +66,8 @@ for (const lang of LANGS) {
   html = swap(html, /<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${h.alternates.pt}">`);
   html = html.replace('</head>', `<script type="application/ld+json">${h.jsonLd}</script>\n</head>`);
   html = html.replace(marker, `<div id="root">${render(lang)}</div>`);
+
+  html = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp(html)}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`);
 
   const out = resolve(root, 'dist', lang === 'pt' ? '' : lang, 'index.html');
   await mkdir(dirname(out), { recursive: true });
