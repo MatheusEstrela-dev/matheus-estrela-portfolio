@@ -2,7 +2,8 @@ import type { Text } from '../i18n/lang';
 
 /*
  * DEPOIMENTOS: as recomendações do LinkedIn, no texto de quem escreveu (não são traduzidas:
- * são as palavras da pessoa). "lang" é o idioma do texto; "destaque: true" ocupa a linha inteira.
+ * são as palavras da pessoa). A ordem aqui é a ordem no site. "lang" é o idioma do texto;
+ * "destaque: true" faria o card ocupar a linha inteira (hoje todos têm o mesmo tamanho).
  * Cargo e contexto aparecem traduzidos.
  *
  * Foto e perfil (opcionais), para cada pessoa:
@@ -23,14 +24,14 @@ export type Depoimento = {
 };
 
 export const DEPOIMENTOS: Depoimento[] = [
-  { nome: 'Arthur Isidorio', lang: 'en', destaque: true,
+  { nome: 'Arthur Isidorio', lang: 'en',
     foto: '/fotos/depoimentos/arthur-isidorio.webp', linkedin: 'https://www.linkedin.com/in/arthur-isidorio-6225aa295',
     cargo: { pt: 'Engenheiro de Dados · Data Analyst & IA', en: 'Data Engineer · Data Analyst & AI' },
     contexto: { pt: 'Estudou com Matheus na PUC Minas', en: 'Studied with Matheus at PUC Minas' },
     texto: ['I had the opportunity to study with Matheus at PUC Minas for two years, working together on several college projects. He was an excellent leader, always making sure the requirements were clear, providing guidance, and helping the team stay focused and organized.',
             'Working with him taught me a lot about software architecture and Artificial Intelligence, and I truly appreciated his ability to share his knowledge and support the team throughout each project.',
             'Matheus is a great professional, dedicated, collaborative, and always willing to learn and help others. I highly recommend him and believe he will be a valuable addition to any team.'] },
-  { nome: 'Felipe Carneiro', lang: 'en', destaque: true,
+  { nome: 'Felipe Carneiro', lang: 'en',
     foto: '/fotos/depoimentos/felipe-carneiro.webp', linkedin: 'https://www.linkedin.com/in/felipesan08',
     cargo: { pt: 'Desenvolvedor Back-End · PHP · Laravel', en: 'Back-End Developer · PHP · Laravel' },
     contexto: { pt: 'Trabalhou na mesma equipe que Matheus na Defesa Civil de MG', en: 'Worked on the same team as Matheus at the Minas Gerais Civil Defense' },
