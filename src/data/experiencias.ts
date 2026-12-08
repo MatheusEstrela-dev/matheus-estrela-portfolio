@@ -36,6 +36,8 @@ export const EXPERIENCIAS: Experiencia[] = [
         en: 'Received the CINDEC trophy in recognition of my contribution to stronger risk management and the protection of the people of Minas Gerais.' },
       { pt: 'Arquitetei e desenvolvo o novo SDC, o sistema da Defesa Civil de Minas Gerais, em Laravel 12, Vue 3 e Inertia, rodando em Octane com Swoole.',
         en: 'Architected, and keep developing, the new SDC, the Minas Gerais Civil Defense system, built with Laravel 12, Vue 3 and Inertia on Octane with Swoole.' },
+      { pt: 'Construí a API de fluxo do novo SDC, documentada com Swagger e consumida pelas interfaces do sistema.',
+        en: "Built the new SDC's workflow API, documented with Swagger and consumed by the system's interfaces." },
       { pt: 'Testei o sistema com Locust até 5.000 usuários simultâneos e transformei os resultados em 13 melhorias priorizadas.',
         en: 'Load-tested the system with Locust up to 5,000 concurrent users and turned the results into 13 prioritized improvements.' },
       { pt: 'Construí painéis em Power BI integrados a Python para apoiar tomadas de decisão críticas na Defesa Civil.',
@@ -47,7 +49,7 @@ export const EXPERIENCIAS: Experiencia[] = [
       { pt: 'Montei o CI/CD com Jenkins e Docker até o Azure App Service.',
         en: 'Built the CI/CD pipeline with Jenkins and Docker, all the way to Azure App Service.' },
     ],
-    tags: ['Laravel', 'Vue', 'PostgreSQL', 'Redis', 'Azure', 'Jenkins', 'Python', 'Power BI'],
+    tags: ['Laravel', 'Vue', 'Swagger', 'PostgreSQL', 'Redis', 'Azure', 'Jenkins', 'Python', 'Power BI'],
   },
   {
     empresa: 'Cognito',
