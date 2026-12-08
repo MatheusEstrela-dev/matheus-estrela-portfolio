@@ -11,6 +11,8 @@
     "deploy": "bash scripts/deploy-azure.sh"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/reddit-sans": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

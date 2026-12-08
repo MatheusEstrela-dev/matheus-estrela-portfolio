@@ -1,5 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+// fontes servidas pelo próprio site (sem Google Fonts: nenhum dado do visitante vai para terceiros)
+import '@fontsource-variable/reddit-sans';
+import '@fontsource-variable/jetbrains-mono';
 // estilos globais primeiro: os de cada componente vêm depois e podem sobrescrever
 import './styles/tokens.css';
 import './styles/base.css';

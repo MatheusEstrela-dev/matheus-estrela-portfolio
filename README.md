@@ -39,4 +39,17 @@ npm run preview   # serve o dist/ em http://127.0.0.1:4173
 npm run deploy    # build + envio para o Azure Storage (precisa de `az login`)
 ```
 
+O deploy entra com o seu login do Azure (Microsoft Entra), não com a chave da conta: a chave do Storage fica
+desligada e a conta tem só a permissão "Storage Blob Data Contributor" nele. No fim, o deploy avisa os buscadores
+do IndexNow (Bing, Yandex e quem usa o Bing) que as páginas mudaram.
+
+## Segurança
+
+- **CSP** no `<head>` de cada página, gerada no build (`scripts/prerender.mjs`): só roda script do próprio site
+  e os scripts embutidos com hash conhecido. Fontes, imagens e estilos também só do próprio site.
+- **Sem terceiros:** as fontes (Reddit Sans e JetBrains Mono) vêm do npm (`@fontsource-variable`) e são
+  servidas pelo próprio site. Nenhum dado do visitante vai para o Google ou outro serviço.
+- **Dependabot** ligado no GitHub: avisa e abre PR quando uma dependência tem falha conhecida.
+- **Cloudflare** na frente: proteção contra DDoS e limite de requisições por IP.
+
 Também há um `Dockerfile` (build com Node + nginx) para rodar em container, por exemplo no Azure Container Apps.

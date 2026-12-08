@@ -4,7 +4,7 @@
 // Cada uma já traz o conteúdo dentro do <div id="root"> e o <head> no idioma certo,
 // então aparece antes do JavaScript baixar e os buscadores leem as duas versões.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -19,9 +19,9 @@ if (!template.includes(marker)) throw new Error(`prerender: não achei ${marker}
  * Política de segurança de conteúdo (CSP), no <head> de cada página:
  * - scripts: só os arquivos do próprio site e os scripts embutidos desta página, cada um pela
  *   assinatura (sha256) do seu texto. Um script injetado de fora não roda.
- * - estilos: arquivos do site, Google Fonts e estilos embutidos (o HTML usa style="" para as
- *   variáveis das animações).
- * - fontes do Google Fonts; imagens, conexões e o resto só do próprio site.
+ * - estilos: arquivos do site e estilos embutidos (o HTML usa style="" para as variáveis das
+ *   animações).
+ * - fontes, imagens, conexões e o resto: só do próprio site. Nenhum terceiro.
  * Precisa ser calculada depois de o HTML ficar pronto, porque as assinaturas dependem dele.
  */
 function csp(html) {
@@ -30,8 +30,8 @@ function csp(html) {
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data:",
     "connect-src 'self'",
     "object-src 'none'",
@@ -46,6 +46,12 @@ const swap = (html, pattern, value) => {
   if (!pattern.test(html)) throw new Error(`prerender: não achei ${pattern} no index.html`);
   return html.replace(pattern, value);
 };
+
+// a fonte do texto (Reddit Sans, alfabeto latino) começa a baixar junto com o CSS, e não só
+// depois dele: assim o título do topo já aparece na fonte certa, sem trocar de fonte na frente do visitante
+const fontFile = (await readdir(resolve(root, 'dist/static'))).find(f => /^reddit-sans-latin-wght-normal-.*\.woff2$/.test(f));
+if (!fontFile) throw new Error('prerender: não achei a fonte reddit-sans-latin em dist/static');
+const fontPreload = `<link rel="preload" as="font" type="font/woff2" href="/static/${fontFile}" crossorigin>\n`;
 
 for (const lang of LANGS) {
   const h = head(lang);
@@ -64,6 +70,7 @@ for (const lang of LANGS) {
   html = swap(html, /<link rel="alternate" hreflang="pt-BR" href="[^"]*">/, `<link rel="alternate" hreflang="pt-BR" href="${h.alternates.pt}">`);
   html = swap(html, /<link rel="alternate" hreflang="en" href="[^"]*">/, `<link rel="alternate" hreflang="en" href="${h.alternates.en}">`);
   html = swap(html, /<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${h.alternates.pt}">`);
+  html = swap(html, /<link rel="preload" as="image"/, `${fontPreload}<link rel="preload" as="image"`);
   html = html.replace('</head>', `<script type="application/ld+json">${h.jsonLd}</script>\n</head>`);
   html = html.replace(marker, `<div id="root">${render(lang)}</div>`);
 
