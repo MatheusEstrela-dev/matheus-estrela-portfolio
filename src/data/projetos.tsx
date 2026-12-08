@@ -45,6 +45,34 @@ export const PROJETOS: Projeto[] = [
     },
   },
   {
+    // projeto de extensão da PUC Minas (5º período, 2026/1). O repositório da equipe é privado, na organização da PUC
+    nome: 'SMC',
+    tamanho: 'wide',
+    tag: 'Laravel · React · FastAPI',
+    descricao: {
+      pt: 'Projeto de extensão da PUC Minas: plataforma que centraliza as horas de treinamento dos mais de 6.000 funcionários da SMC, mantenedora da PUC, no lugar de planilhas. Laravel com Octane, React com Inertia, PostgreSQL e FastAPI. Na equipe de 6, fiz o deploy no Azure, a auditoria e a importação de CSV.',
+      en: 'PUC Minas extension project: a platform that centralizes training hours for the 6,000+ employees of SMC, the university\'s parent organization, replacing spreadsheets. Laravel with Octane, React with Inertia, PostgreSQL and FastAPI. On the team of 6, I built the Azure deployment, the audit module and the CSV import.',
+    },
+    nota: { pt: 'Repositório privado da PUC Minas', en: 'Private PUC Minas repository' },
+    tela: {
+      tipo: 'terminal',
+      linhas: {
+        pt: [
+          <><span className="dim">$</span> just up</>,
+          <><span className="ok">✓</span> Octane · FrankenPHP</>,
+          <><span className="ok">✓</span> CSV · FastAPI</>,
+          <><b>→</b> progresso ao vivo no Reverb</>,
+        ],
+        en: [
+          <><span className="dim">$</span> just up</>,
+          <><span className="ok">✓</span> Octane · FrankenPHP</>,
+          <><span className="ok">✓</span> CSV · FastAPI</>,
+          <><b>→</b> live progress over Reverb</>,
+        ],
+      },
+    },
+  },
+  {
     // projeto destaque da PUC Minas (Eixo 4): cópia pública e sem credenciais do repositório da equipe
     nome: 'Dover',
     tamanho: 'wide',

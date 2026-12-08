@@ -12,7 +12,7 @@
   transition: opacity 150ms ease; }
 .rail__dash { display: block; width: var(--len); height: 2px; border-radius: 2px; background: rgba(237, 230, 214, .22);
   transition: width 250ms var(--ease-out), background-color 250ms ease; }
-.rail__toggle .rail__dash.is-current { width: calc(var(--len) + 6px); background: rgba(237, 230, 214, .62); }
+.rail__toggle .rail__dash.is-current { width: calc(var(--len) + 6px); background: var(--gold-grad); }
 .rail.is-open .rail__toggle { opacity: 0; pointer-events: none; }
 
 /* toque fora da lista: fecha. Escurece de leve a página para a lista ganhar destaque */
